@@ -62,7 +62,7 @@
      Surlignage à la lecture · découpe en mots
      ============================================================ */
   var lires = [];
-  [].slice.call(document.querySelectorAll('.hero .lead, .head .sub')).forEach(function (p) {
+  [].slice.call(document.querySelectorAll('.head .sub')).forEach(function (p) {
     if (p.dataset.lu) return;
     p.dataset.lu = '1';
     p.classList.add('lire');
