@@ -31,14 +31,10 @@
   (function bandeau() {
     var ap = document.getElementById('appel');
     if (!ap) return;
-    var ferme = false;
-    try { ferme = localStorage.getItem('unsa_appel') === 'ferme'; } catch (e) {}
-    if (ferme) { body.classList.remove('appel-on'); html.style.scrollPaddingTop = ''; return; }
-    var bouton = ap.querySelector('.clore');
-    if (bouton) bouton.addEventListener('click', function () {
-      body.classList.remove('appel-on');
-      try { localStorage.setItem('unsa_appel', 'ferme'); } catch (e) {}
-    });
+    // bandeau permanent · il ne se ferme pas
+    body.classList.add('appel-on');
+    try { localStorage.removeItem('unsa_appel'); } catch (e) {}
+    if (window.ResizeObserver) new ResizeObserver(function () { mesurer(); }).observe(ap);
     // la hauteur réelle remplace la valeur posée en CSS
     function mesurer() {
       var h = ap.firstElementChild.getBoundingClientRect().height;
