@@ -124,8 +124,8 @@ body.accueil .hero-bg{animation:hero-in 1.9s cubic-bezier(.16,1,.3,1) forwards}
    ============================================================ */
 .lire span{color:rgba(94,84,104,.26);transition:color .25s linear}
 .lire span.lu{color:var(--ink)}
-.sec.dark .lire span{color:rgba(239,244,255,.22)}
-.sec.dark .lire span.lu{color:#EFF4FF}
+.sec.dark .lire span,.appel-sec .lire span{color:rgba(239,244,255,.24)}
+.sec.dark .lire span.lu,.appel-sec .lire span.lu{color:#EFF4FF}
 /* garde-fou : sur un fond sombre, le texte lu reste clair */
 .hero .lire span{color:rgba(255,255,255,.3)}
 .hero .lire span.lu{color:rgba(255,255,255,.82)}
@@ -179,4 +179,94 @@ body.accueil .hero-bg{animation:hero-in 1.9s cubic-bezier(.16,1,.3,1) forwards}
   .card:hover,.stat:hover{transform:none}
   .card::after,.stat::after{display:none}
   .scroll-hint i{animation:none}
+}
+
+/* ============================================================
+   12 · APPEL À CANDIDATURES · bandeau haut de page
+   La hauteur est posée en CSS pour que la mise en page reste juste
+   même si le script ne s'exécute pas.
+   ============================================================ */
+:root{--appelH:0px}
+body.appel-on{--appelH:54px}
+@media(max-width:860px){body.appel-on{--appelH:76px}}
+@media(max-width:420px){body.appel-on{--appelH:88px}}
+
+#appel{position:fixed;top:0;left:0;right:0;z-index:95;
+  background:linear-gradient(100deg,var(--bleu) 0%,var(--violet) 62%,var(--magenta));
+  color:#fff;box-shadow:0 6px 24px -10px rgba(20,10,46,.55)}
+#appel .in{max-width:1460px;margin:0 auto;min-height:var(--appelH);
+  padding:9px clamp(46px,5vw,58px) 9px clamp(16px,3.6vw,58px);
+  display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);flex-wrap:wrap}
+#appel .pastille{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;
+  padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.18);
+  font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+#appel .pastille .pt{width:7px;height:7px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:appel-pt 2s ease-out infinite}
+@keyframes appel-pt{70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+#appel p{margin:0;font-size:14.5px;line-height:1.4;font-weight:500;color:rgba(255,255,255,.95)}
+#appel p b{font-weight:800;color:#fff}
+#appel .act{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 16px;border-radius:999px;background:#fff;color:var(--violet);
+  text-decoration:none;font-size:13.5px;font-weight:800;white-space:nowrap;
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+#appel .act:hover{transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(0,0,0,.5)}
+#appel .clore{position:absolute;top:50%;right:10px;transform:translateY(-50%);
+  width:30px;height:30px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(255,255,255,.16);color:#fff;font-size:15px;line-height:1;
+  display:flex;align-items:center;justify-content:center}
+#appel .clore:hover{background:rgba(255,255,255,.3)}
+body:not(.appel-on) #appel{display:none}
+
+/* décalage de la mise en page pendant que le bandeau est affiché */
+body.appel-on header.nav{top:var(--appelH)}
+body.appel-on .hero-in{padding-top:calc(120px + var(--appelH))}
+body.appel-on .page-hero{padding-top:calc(150px + var(--appelH))}
+body.appel-on .toc{top:calc(112px + var(--appelH))}
+body.appel-on #progres{top:var(--appelH)}
+@media(max-width:860px){
+  body.appel-on .hero-in{padding-top:calc(104px + var(--appelH))}
+  body.appel-on .page-hero{padding-top:calc(118px + var(--appelH))}
+  #appel .in{padding:7px 42px 8px 14px;gap:7px;justify-content:flex-start}
+  #appel p{font-size:13px;line-height:1.35;flex:1 1 100%}
+  #appel .pastille{font-size:10px;padding:3px 9px;letter-spacing:.1em}
+  #appel .act{padding:7px 13px;font-size:12.5px}
+  #appel .clore{width:26px;height:26px;font-size:13px;right:8px}
+}
+@media(max-width:420px){
+  #appel .in{gap:6px}
+  #appel p{font-size:12.5px}
+  #appel .pastille{font-size:9.5px}
+}
+
+/* ============================================================
+   13 · APPEL À CANDIDATURES · bloc de la page d'accueil
+   ============================================================ */
+.appel-sec{background:linear-gradient(135deg,#003F66 0%,#140A2E 52%,#3E1569 100%);color:#EFF4FF;
+  overflow:hidden;position:relative}
+.appel-sec .glow{width:560px;height:560px;background:rgba(0,163,232,.4);top:-240px;left:-160px}
+.appel-sec .kicker{color:#5FD0FF}
+.appel-sec h2{color:#fff}
+.appel-sec h2 em{color:rgba(239,244,255,.62)}
+.appel-sec .sub{color:rgba(239,244,255,.78)}
+.appel-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,56px);
+  align-items:start;margin-top:clamp(28px,4vw,46px)}
+.appel-liste{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.appel-liste li{position:relative;padding-left:40px;color:rgba(239,244,255,.82);font-size:16px;line-height:1.6}
+.appel-liste li b{color:#fff;font-weight:700}
+.appel-liste li .n{position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;
+  background:rgba(0,163,232,.22);border:1px solid rgba(95,208,255,.45);color:#5FD0FF;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900}
+.appel-carte{padding:clamp(24px,3vw,32px);border-radius:24px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.appel-carte h3{color:#fff;font-size:21px;margin:0 0 10px}
+.appel-carte p{color:rgba(239,244,255,.78);font-size:15.5px;margin:0 0 18px}
+.appel-carte .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.appel-carte .btn-light{background:#fff;color:var(--bleu-txt)}
+.appel-note{margin-top:22px;font-size:13.5px;color:rgba(239,244,255,.55);line-height:1.65}
+@media(max-width:860px){.appel-grid{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion: reduce){
+  #appel .pastille .pt{animation:none}
+  #appel .act:hover{transform:none}
 }

@@ -25,6 +25,35 @@
   }
 
   /* ============================================================
+     Appel à candidatures · bandeau haut de page
+     Fonctionne quel que soit le réglage d'animations.
+     ============================================================ */
+  (function bandeau() {
+    var ap = document.getElementById('appel');
+    if (!ap) return;
+    var ferme = false;
+    try { ferme = localStorage.getItem('unsa_appel') === 'ferme'; } catch (e) {}
+    if (ferme) { body.classList.remove('appel-on'); html.style.scrollPaddingTop = ''; return; }
+    var bouton = ap.querySelector('.clore');
+    if (bouton) bouton.addEventListener('click', function () {
+      body.classList.remove('appel-on');
+      try { localStorage.setItem('unsa_appel', 'ferme'); } catch (e) {}
+    });
+    // la hauteur réelle remplace la valeur posée en CSS
+    function mesurer() {
+      var h = ap.firstElementChild.getBoundingClientRect().height;
+      if (h > 0) {
+        body.style.setProperty('--appelH', Math.round(h) + 'px');
+        // les liens d'ancre doivent s'arrêter sous le bandeau et sous le menu
+        html.style.scrollPaddingTop = (Math.round(h) + 96) + 'px';
+      }
+    }
+    mesurer();
+    window.addEventListener('resize', mesurer, { passive: true });
+    window.addEventListener('load', mesurer);
+  })();
+
+  /* ============================================================
      Titres · un masque par mot
      ============================================================ */
   function decouper(titre) {
