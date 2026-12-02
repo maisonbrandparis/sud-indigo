@@ -1,129 +1,150 @@
 /* ============================================================
-   Moteur de motion · UNSA Indigo
-   Une seule boucle d'animation, un seul observateur.
+   Moteur de motion · UNSA Indigo · v2
+   Une seule boucle d'animation. Tout passe par le compositeur.
    ============================================================ */
 (function () {
   'use strict';
 
-  var doux = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (doux.matches) return;
-
+  var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var html = document.documentElement;
+  var body = document.body;
+  var accueil = /\/(index\.html)?$/.test(location.pathname);
 
-  /* ---------------------------------------------- barre de progression */
-  var barre = document.createElement('div');
-  barre.id = 'progres';
-  document.body.appendChild(barre);
+  /* ============================================================
+     Préchargeur · accueil uniquement, une fois par session
+     ============================================================ */
+  var pre = document.getElementById('preload');
+  if (pre) {
+    if (doux || sessionStorage.getItem('unsa_vu')) {
+      pre.classList.add('parti');
+      body.classList.remove('accueil');
+    } else {
+      sessionStorage.setItem('unsa_vu', '1');
+      setTimeout(function () { pre.classList.add('parti'); }, 2500);
+    }
+  }
 
-  /* ---------------------------------------------- retour haut de page */
-  var haut = document.createElement('button');
-  haut.id = 'haut';
-  haut.type = 'button';
-  haut.setAttribute('aria-label', 'Revenir en haut de la page');
-  haut.innerHTML = '<i aria-hidden="true"></i>';
-  haut.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  document.body.appendChild(haut);
-
-  /* ---------------------------------------------- titres mot à mot */
+  /* ============================================================
+     Titres · un masque par mot
+     ============================================================ */
   function decouper(titre) {
     if (titre.dataset.coupe) return;
     titre.dataset.coupe = '1';
-    var nouveaux = [];
+    var sortie = [];
     [].slice.call(titre.childNodes).forEach(function (n) {
       if (n.nodeType === 3) {
-        // texte brut : un bloc par mot, les espaces sont conservés
         n.nodeValue.split(/(\s+)/).forEach(function (bout) {
           if (bout === '') return;
-          if (/^\s+$/.test(bout)) { nouveaux.push(document.createTextNode(bout)); return; }
-          var s = document.createElement('span');
-          s.className = 'mot';
-          s.textContent = bout;
-          nouveaux.push(s);
+          if (/^\s+$/.test(bout)) { sortie.push(document.createTextNode(bout)); return; }
+          var hors = document.createElement('span');
+          hors.className = 'mot';
+          var dans = document.createElement('span');
+          dans.textContent = bout;
+          hors.appendChild(dans);
+          sortie.push(hors);
         });
       } else {
-        // élément : on le laisse dans le flux normal du texte, sinon il
-        // devient insécable et casse les retours à la ligne du titre
         if (n.nodeType === 1) n.classList.add('mot-f');
-        nouveaux.push(n);
+        sortie.push(n);
       }
     });
     titre.textContent = '';
-    nouveaux.forEach(function (n) { titre.appendChild(n); });
+    sortie.forEach(function (n) { titre.appendChild(n); });
     [].slice.call(titre.querySelectorAll('.mot, .mot-f')).forEach(function (m, i) {
-      m.style.transitionDelay = Math.min(i * 34, 520) + 'ms';
+      var d = Math.min(i * 46, 620) + 'ms';
+      (m.firstElementChild || m).style.transitionDelay = d;
+      if (m.classList.contains('mot-f')) m.style.transitionDelay = d;
     });
   }
+  [].slice.call(document.querySelectorAll('h1, h2')).forEach(decouper);
 
-  [].slice.call(document.querySelectorAll('h1, .sec h2, .head h2, .fiche h2')).forEach(decouper);
+  /* ============================================================
+     Surlignage à la lecture · découpe en mots
+     ============================================================ */
+  var lires = [];
+  [].slice.call(document.querySelectorAll('.hero .lead, .head .sub')).forEach(function (p) {
+    if (p.dataset.lu) return;
+    p.dataset.lu = '1';
+    p.classList.add('lire');
+    var mots = p.textContent.split(/(\s+)/);
+    p.textContent = '';
+    mots.forEach(function (w) {
+      if (/^\s*$/.test(w)) { p.appendChild(document.createTextNode(w)); return; }
+      var s = document.createElement('span');
+      s.textContent = w;
+      p.appendChild(s);
+    });
+    lires.push(p);
+  });
 
-  /* ---------------------------------------------- éléments à révéler */
+  /* ============================================================
+     Éléments révélés au défilement
+     ============================================================ */
   function marquer(sel, classe, pas) {
     [].slice.call(document.querySelectorAll(sel)).forEach(function (el, i) {
-      if (el.classList.contains('mo') || el.closest('.hero')) return;
+      if (el.classList.contains('mo') || el.closest('.hero') || el.closest('#preload')) return;
       el.classList.add('mo');
       if (classe) el.classList.add(classe);
       if (pas) el.style.transitionDelay = Math.min((i % 4) * pas, pas * 3) + 'ms';
     });
   }
-
-  marquer('.card, .stat', 'mo-z', 70);
+  marquer('.card, .stat', 'mo-z', 90);
   marquer('.doc-narrow > h2, .doc-narrow > .chapeau, .doc-narrow > p, .doc-narrow > ul, .doc-narrow > .mesure, .doc-narrow > .callout, .doc-narrow > .table-wrap, .doc-narrow > .qa');
-  marquer('.tl-item', 'mo-g', 90);
-  marquer('.fact', null, 70);
+  marquer('.tl-item', 'mo-g', 110);
+  marquer('.fact', 'mo-r', 90);
   marquer('.fiche > .chapeau, .fiche > ul, .fiche > p, .fiche > .callout, .fiche > h3');
-  marquer('.person-card, .join, .fiche-end, .toc-cta');
-  marquer('.page-nav, .hero-facts');
+  marquer('.person-card', 'mo-g');
+  marquer('.join, .fiche-end, .toc-cta', 'mo-r');
+  marquer('.page-nav');
 
-  /* le titre et le filet des rubriques se déclenchent ensemble */
-  var cibles = [].slice.call(document.querySelectorAll('.mo, .kicker, h1, h2'));
-
-  var obs = new IntersectionObserver(function (entrees) {
-    entrees.forEach(function (e) {
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
       if (!e.isIntersecting) return;
       e.target.classList.add('vu');
       obs.unobserve(e.target);
       if (e.target.dataset.chiffre) compter(e.target);
     });
-  }, { threshold: 0.14, rootMargin: '0px 0px -8% 0px' });
+  }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
 
-  cibles.forEach(function (c) { obs.observe(c); });
+  [].slice.call(document.querySelectorAll('.mo, .kicker, h1, h2')).forEach(function (c) { obs.observe(c); });
 
-  /* ---------------------------------------------- chiffres qui défilent */
+  // filet de sécurité : rien ne doit rester masqué si l'observateur échoue
+  setTimeout(function () {
+    [].slice.call(document.querySelectorAll('.mo, .kicker, h1, h2')).forEach(function (c) {
+      if (c.classList.contains('vu')) return;
+      if (c.getBoundingClientRect().top < window.innerHeight * 1.2) c.classList.add('vu');
+    });
+  }, 2600);
+
+  /* ============================================================
+     Chiffres qui défilent
+     ============================================================ */
   function compter(el) {
-    var fin = parseFloat(el.dataset.chiffre);
-    var av = el.dataset.avant || '';
-    var ap = el.dataset.apres || '';
-    var dec = (el.dataset.dec | 0);
-    var t0 = 0, duree = 1100;
+    var fin = parseFloat(el.dataset.chiffre), av = el.dataset.avant || '', ap = el.dataset.apres || '';
+    var dec = (el.dataset.dec | 0), t0 = 0, duree = 1300;
     function pas(t) {
       if (!t0) t0 = t;
       var k = Math.min((t - t0) / duree, 1);
-      var e = 1 - Math.pow(1 - k, 3);
-      var v = (fin * e).toFixed(dec);
+      var v = (fin * (1 - Math.pow(1 - k, 3))).toFixed(dec);
       el.textContent = av + (dec ? v.replace('.', ',') : Number(v).toLocaleString('fr-FR')) + ap;
       if (k < 1) requestAnimationFrame(pas);
     }
     requestAnimationFrame(pas);
   }
-
   [].slice.call(document.querySelectorAll('.stat b')).forEach(function (b) {
     var m = b.textContent.trim().match(/^([^\d]*)(\d[\d  ]*(?:[.,]\d+)?)(.*)$/);
-    if (!m) return;
-    if (/\d/.test(m[3])) return;                      // « 3 → 1 » : deux nombres, on laisse tel quel
-    var brut = m[2].replace(/[  ]/g, '').replace(',', '.');
-    var val = parseFloat(brut);
+    if (!m || /\d/.test(m[3])) return;
+    var val = parseFloat(m[2].replace(/[  ]/g, '').replace(',', '.'));
     if (!isFinite(val) || val === 0) return;
-    b.dataset.chiffre = val;
-    b.dataset.avant = m[1];
-    b.dataset.apres = m[3];
+    b.dataset.chiffre = val; b.dataset.avant = m[1]; b.dataset.apres = m[3];
     b.dataset.dec = /[.,]/.test(m[2]) ? 2 : 0;
     b.textContent = m[1] + '0' + m[3];
     obs.observe(b);
   });
 
-  /* ---------------------------------------------- lueur sous le curseur */
+  /* ============================================================
+     Lueur sous le curseur
+     ============================================================ */
   [].slice.call(document.querySelectorAll('.card, .stat')).forEach(function (c) {
     c.addEventListener('pointermove', function (e) {
       var r = c.getBoundingClientRect();
@@ -132,61 +153,147 @@
     });
   });
 
-  /* ---------------------------------------------- boucle de défilement */
+  /* ============================================================
+     Défilement horizontal épinglé
+     ============================================================ */
+  var pin = null;
+  (function monterPin() {
+    var grille = document.querySelector('.droits-grid');
+    if (!grille || doux) return;
+    var sec = grille.closest('.sec');
+    var wrap = document.createElement('div');
+    wrap.className = 'pinwrap';
+    var stick = document.createElement('div');
+    stick.className = 'pinstick';
+    grille.parentNode.insertBefore(wrap, grille);
+    wrap.appendChild(stick);
+    // l'en-tête reste affiché pendant que le rail défile
+    var tete = sec ? sec.querySelector('.head') : null;
+    if (tete) {
+      var boite = document.createElement('div');
+      boite.className = 'wrap';
+      boite.appendChild(tete);
+      stick.appendChild(boite);
+    }
+    stick.appendChild(grille);
+    grille.className = 'pintrack';
+    grille.removeAttribute('style');
+
+    var hint = document.createElement('div');
+    hint.className = 'pinhint';
+    hint.innerHTML = '<i></i> Continuez à faire défiler <i></i>';
+    stick.appendChild(hint);
+    var bar = document.createElement('div');
+    bar.className = 'pinbar';
+    bar.innerHTML = '<i></i>';
+    stick.appendChild(bar);
+
+    pin = { wrap: wrap, stick: stick, track: grille, bar: bar, hint: hint, dist: 0 };
+    mesurerPin();
+  })();
+
+  function mesurerPin() {
+    if (!pin) return;
+    pin.track.style.setProperty('--trackX', '0px');
+    var d = pin.track.scrollWidth - window.innerWidth;
+    pin.dist = Math.max(d, 0);
+    pin.wrap.style.height = (window.innerHeight + pin.dist) + 'px';
+    // position dans la page, et non dans la section parente
+    pin.haut = pin.wrap.getBoundingClientRect().top + window.pageYOffset;
+  }
+
+  /* ============================================================
+     Boucle unique
+     ============================================================ */
   var hero = document.querySelector('.hero');
   var heroIn = document.querySelector('.hero-in');
   var pageHero = document.querySelector('.page-hero');
   var bulle = document.getElementById('bulle');
   var lueur = document.querySelector('.sec.dark .glow');
-  var dernier = -1, tourne = false, yAvant = 0;
+  var marquee = document.querySelector('.marquee');
+  var haut, tourne = false, yAv = 0, mq = 0;
+
+  haut = document.createElement('button');
+  haut.id = 'haut'; haut.type = 'button';
+  haut.setAttribute('aria-label', 'Revenir en haut de la page');
+  haut.innerHTML = '<i aria-hidden="true"></i>';
+  haut.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  body.appendChild(haut);
+
+  var barre = null;
+  if (!doux) {
+    barre = document.createElement('div');
+    barre.id = 'progres';
+    body.appendChild(barre);
+  }
 
   function cadre() {
     tourne = false;
-    var y = window.pageYOffset;
-    var hauteur = html.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset, vh = window.innerHeight;
+    var total = html.scrollHeight - vh;
 
-    barre.style.transform = 'scaleX(' + (hauteur > 0 ? Math.min(y / hauteur, 1) : 0) + ')';
+    if (barre) barre.style.transform = 'scaleX(' + (total > 0 ? Math.min(y / total, 1) : 0) + ')';
+    haut.classList.toggle('on', y > vh * 0.9);
 
-    if (hero) {
-      var h = hero.offsetHeight || 1;
-      var k = Math.min(y / h, 1);
-      hero.style.setProperty('--par', (y * 0.32) + 'px');
-      hero.style.setProperty('--zoom', (1.06 + k * 0.05).toFixed(4));
-      if (heroIn) {
-        heroIn.style.setProperty('--heroY', (-y * 0.14) + 'px');
-        heroIn.style.setProperty('--heroO', Math.max(1 - k * 1.5, 0).toFixed(3));
+    if (!doux) {
+      if (hero) {
+        var k = Math.min(y / (hero.offsetHeight || 1), 1);
+        hero.style.setProperty('--par', (y * 0.45) + 'px');
+        hero.style.setProperty('--zoom', (1.06 + k * 0.10).toFixed(4));
+        hero.style.setProperty('--heroDark', (k * 0.55).toFixed(3));
+        if (heroIn) {
+          heroIn.style.setProperty('--heroY', (-y * 0.26) + 'px');
+          heroIn.style.setProperty('--heroZ', (1 - k * 0.07).toFixed(4));
+          heroIn.style.setProperty('--heroO', Math.max(1 - k * 1.7, 0).toFixed(3));
+        }
       }
-    }
+      if (pageHero) pageHero.style.setProperty('--par', (y * 0.26) + 'px');
 
-    if (pageHero) {
-      pageHero.style.setProperty('--par', (y * 0.18) + 'px');
-    }
+      if (lueur) {
+        var rg = lueur.parentElement.getBoundingClientRect();
+        var kg = 1 - Math.min(Math.abs(rg.top + rg.height / 2 - vh / 2) / vh, 1);
+        lueur.style.setProperty('--par', ((rg.top - vh * 0.5) * -0.22) + 'px');
+        lueur.style.setProperty('--glowS', (0.8 + kg * 0.55).toFixed(3));
+      }
 
-    if (lueur) {
-      var r = lueur.parentElement.getBoundingClientRect();
-      lueur.style.setProperty('--par', ((r.top - window.innerHeight * 0.5) * -0.12) + 'px');
-    }
+      if (marquee) {
+        // le bandeau avance tout seul et accélère avec le défilement
+        mq = (mq + 0.55 + (y - yAv) * 0.55) % (marquee.scrollWidth / 2 || 1);
+        if (mq < 0) mq += marquee.scrollWidth / 2 || 1;
+        marquee.style.setProperty('--mqX', (-mq) + 'px');
+      }
 
-    haut.classList.toggle('on', y > window.innerHeight * 0.9);
+      if (pin && pin.dist > 0) {
+        var p = Math.min(Math.max((y - pin.haut) / pin.dist, 0), 1);
+        pin.track.style.setProperty('--trackX', (-p * pin.dist) + 'px');
+        pin.bar.style.setProperty('--pinP', p.toFixed(4));
+        pin.hint.style.setProperty('--hintO', (p > 0.04 ? 0 : 1));
+      }
+
+      lires.forEach(function (p) {
+        var r = p.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var sp = p.children, n = sp.length;
+        var av = (vh * 0.78 - r.top) / Math.max(r.height, 1);
+        var jusqua = Math.round(Math.min(Math.max(av, 0), 1) * n);
+        for (var i = 0; i < n; i++) sp[i].classList.toggle('lu', i < jusqua);
+      });
+    }
 
     if (bulle) {
-      // la bulle s'efface quand on descend vite, revient dès qu'on ralentit
-      var vitesse = y - yAvant;
-      if (vitesse > 26 && y > 400) bulle.classList.add('repos');
-      else if (vitesse < 6) bulle.classList.remove('repos');
+      var v = y - yAv;
+      if (v > 26 && y > 400) bulle.classList.add('repos');
+      else if (v < 6) bulle.classList.remove('repos');
     }
-    yAvant = y;
-    dernier = y;
+    yAv = y;
   }
 
-  function surDefilement() {
-    if (!tourne) { tourne = true; requestAnimationFrame(cadre); }
-  }
+  function surDef() { if (!tourne) { tourne = true; requestAnimationFrame(cadre); } }
+  window.addEventListener('scroll', surDef, { passive: true });
+  window.addEventListener('resize', function () { mesurerPin(); surDef(); }, { passive: true });
+  window.addEventListener('load', function () { mesurerPin(); surDef(); });
 
-  window.addEventListener('scroll', surDefilement, { passive: true });
-  window.addEventListener('resize', surDefilement, { passive: true });
-  cadre();
-
-  /* ---------------------------------------------- arrivée de la page */
-  requestAnimationFrame(function () { document.body.classList.add('pret'); });
+  // le bandeau continue de bouger même à l'arrêt
+  if (!doux && marquee) (function boucle() { cadre(); requestAnimationFrame(boucle); })();
+  else cadre();
 })();
