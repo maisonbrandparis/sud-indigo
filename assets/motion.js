@@ -57,12 +57,27 @@
      Appel à candidatures · fenêtre d'ouverture
      Une fois par session, après le préchargeur sur l'accueil.
      ============================================================ */
+  // La bulle de questions s'efface quand le formulaire de candidature est a l'ecran,
+  // sinon elle recouvre le bouton d'envoi sur petit ecran.
+  (function bulleEtForm() {
+    var form = document.getElementById('formulaire');
+    var bulle = document.getElementById('bulle');
+    if (!form || !bulle || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      bulle.classList.toggle('cache', es[0].isIntersecting);
+    }, { rootMargin: '-45% 0px -10% 0px' }).observe(form);
+  })();
+
   (function fenetre() {
     var po = document.getElementById('pop');
     if (!po) return;
     var deja = false;
     try { deja = sessionStorage.getItem('unsa_pop') === 'vu'; } catch (e) {}
     if (deja) return;
+    if (location.hash === '#formulaire' || location.hash === '#candidature') {
+      try { sessionStorage.setItem('unsa_pop', 'vu'); } catch (e) {}
+      return;                                  // la personne vient déjà pour candidater
+    }
 
     var rendre = null;
     function ouvrir() {

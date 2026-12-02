@@ -27,6 +27,6 @@ export default async function handler(req, res) {
     if (m.includes('trop de messages')) {
       return res.status(429).json({ ok: false, erreur: "Plusieurs messages ont déjà été envoyés. Réessayez dans quelques minutes." });
     }
-    res.status(500).json({ ok: false, erreur: "Envoi impossible pour le moment. Écrivez à lahouaria.ameurmessaoud@sud-indigo.com" });
+    res.status(500).json({ ok: false, erreur: "Envoi impossible pour le moment. Appelez le 06 14 91 21 05." });
   }
 }

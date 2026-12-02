@@ -473,7 +473,7 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
       <h2 id="pop-titre">Votre salaire se n&#233;gocie <em>sans vous dans la salle.</em></h2>
       <p class="intro">Il reste des places sur la liste UNSA. Un an d'anciennet&#233; suffit, et la loi vous prot&#232;ge d&#232;s le d&#233;p&#244;t.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#candidature">Je veux &#234;tre dans la salle &#8594;</a>
+        <a class="btn btn-primary" href="#formulaire">Je veux &#234;tre dans la salle &#8594;</a>
         <a class="btn btn-ghost" href="tel:+33614912105">06 14 91 21 05</a>
       </div>
       <button class="plus" type="button">Plus tard</button>
@@ -484,7 +484,7 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
   <div class="in">
     <span class="pastille"><span class="pt"></span> Élections CSE · 12 janvier 2027</span>
     <p>Nous cherchons des <b>candidates et des candidats</b> pour la liste UNSA. Un an d'ancienneté suffit.</p>
-    <a class="act" href="#candidature">Me porter candidat &#8594;</a>
+    <a class="act" href="#formulaire">Me porter candidat &#8594;</a>
     <button class="clore" type="button" aria-label="Fermer l'annonce">&#10005;</button>
   </div>
 </div>
@@ -735,14 +735,40 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
         <li><span class="n">5</span><b>Vous pouvez aussi aider sans être candidat.</b> Être relais sur votre site, faire remonter ce qui se passe, diffuser l'information. Sans mandat et sans exposition.</li>
       </ul>
 
-      <div class="appel-carte">
-        <h3>Se porter candidat, concrètement</h3>
-        <p>Un appel ou un message suffit pour commencer. Nous vous expliquons le déroulement, ce que le mandat demande réellement en temps, et vous décidez ensuite. Aucun engagement tant que la liste n'est pas déposée.</p>
-        <div class="hero-cta" style="margin-top:0">
-          <a class="btn btn-light" href="tel:+33614912105">06 14 91 21 05</a>
-          <a class="btn btn-ghost" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com?subject=Je%20souhaite%20me%20porter%20candidat%20sur%20la%20liste%20UNSA">Écrire</a>
-        </div>
-        <p class="appel-note">Vous préférez poser vos questions d'abord, sans donner votre nom ? Utilisez la bulle « Une question ? » en bas de l'écran et cochez l'envoi anonyme. Les listes se déposent en décembre, il reste donc peu de temps.</p>
+      <div class="appel-carte" id="formulaire">
+        <h3>Me porter candidat</h3>
+        <p>Quatre champs, une minute. Nous vous rappelons sous 48 heures, et rien n'est engagé tant que la liste n'est pas déposée.</p>
+        <form id="fcand" novalidate>
+          <div class="deux">
+            <div>
+              <label for="cnom">Prénom et nom</label>
+              <input id="cnom" autocomplete="name">
+            </div>
+            <div>
+              <label for="ccol">Votre collège</label>
+              <select id="ccol">
+                <option value="">Choisir</option>
+                <option value="employes">Employés</option>
+                <option value="agents">Agents de maîtrise</option>
+                <option value="cadres">Cadres</option>
+              </select>
+            </div>
+          </div>
+          <label for="ccontact">Téléphone ou email</label>
+          <input id="ccontact" autocomplete="tel" placeholder="Pour que nous puissions vous rappeler">
+          <label for="clieu">Lieu de travail ou service <i>· facultatif</i></label>
+          <input id="clieu" placeholder="Votre site, votre service">
+          <label for="cmot">Un mot <i>· facultatif</i></label>
+          <textarea id="cmot" rows="2" placeholder="Une question, une disponibilité, un doute."></textarea>
+          <div class="coche">
+            <input type="checkbox" id="caccord">
+            <label for="caccord">J'accepte d'être recontacté au sujet des élections. Ces informations ne sont lues que par la section syndicale UNSA, jamais par l'employeur.</label>
+          </div>
+          <input id="cpiege" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="env" type="submit">Envoyer ma candidature</button>
+          <p class="etat" id="cetat" role="status"></p>
+        </form>
+        <p class="appel-note">Vous préférez en parler de vive voix ? <a href="tel:+33614912105">06 14 91 21 05</a>. Pour poser vos questions sans donner votre nom, utilisez la bulle « Une question ? » en bas de l'écran et cochez l'envoi anonyme. Les listes se déposent en décembre, il reste donc peu de temps.</p>
       </div>
     </div>
   </div>
@@ -934,6 +960,38 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
       } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
     }catch(err){ etat.className='etat ko'; etat.textContent='Connexion impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
   });
+  var fc=document.getElementById('fcand');
+  if(fc){
+    fc.addEventListener('submit',async function(e){
+      e.preventDefault();
+      var etat=document.getElementById('cetat');
+      var env=fc.querySelector('.env');
+      var nom=document.getElementById('cnom').value.trim();
+      var col=document.getElementById('ccol').value;
+      var contact=document.getElementById('ccontact').value.trim();
+      var accord=document.getElementById('caccord').checked;
+      etat.className='etat';
+      if(nom.length<3){ etat.className='etat ko'; etat.textContent='Indiquez votre prénom et votre nom.'; document.getElementById('cnom').focus(); return; }
+      if(!col){ etat.className='etat ko'; etat.textContent='Choisissez votre collège.'; document.getElementById('ccol').focus(); return; }
+      if(contact.length<5){ etat.className='etat ko'; etat.textContent='Laissez un téléphone ou un email pour être rappelé.'; document.getElementById('ccontact').focus(); return; }
+      if(!accord){ etat.className='etat ko'; etat.textContent='Cochez la case pour que nous puissions vous recontacter.'; return; }
+      env.disabled=true; env.textContent='Envoi…'; etat.textContent='';
+      try{
+        var r=await fetch('/api/cand',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+          nom:nom, college:col, contact:contact,
+          lieu:document.getElementById('clieu').value,
+          mot:document.getElementById('cmot').value,
+          accord:true,
+          site_web:document.getElementById('cpiege').value,
+          chemin:location.pathname
+        })});
+        var d=await r.json();
+        if(d.ok){
+          fc.outerHTML='<div class="fini"><b>Candidature bien reçue.</b><p>Nous vous rappelons sous 48 heures pour vous expliquer la suite. Rien n\'est engagé tant que la liste n\'est pas déposée, et vous pouvez vous retirer d\'un mot avant le dépôt.</p></div>';
+        } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Appelez le 06 14 91 21 05.'; env.disabled=false; env.textContent='Envoyer ma candidature'; }
+      }catch(err){ etat.className='etat ko'; etat.textContent='Connexion impossible. Appelez le 06 14 91 21 05.'; env.disabled=false; env.textContent='Envoyer ma candidature'; }
+    });
+  }
   try{
     var s=sessionStorage.getItem('unsa_s'); if(!s){ s=Math.random().toString(36).slice(2,12); sessionStorage.setItem('unsa_s',s); }
     fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({

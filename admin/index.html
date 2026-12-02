@@ -95,6 +95,7 @@ tr:last-child td{border-bottom:0}
     <div class="tabs">
       <button class="tab on" data-v="vue">Vue d'ensemble</button>
       <button class="tab" data-v="visites">Visites</button>
+      <button class="tab" data-v="candidatures">Candidatures <span id="badge-c"></span></button>
       <button class="tab" data-v="messages">Messages <span id="badge"></span></button>
     </div>
 
@@ -121,6 +122,14 @@ tr:last-child td{border-bottom:0}
         <h2>60 dernières visites</h2>
         <p class="sub">L'adresse IP est enregistrée tronquée, le dernier bloc est remplacé par 0. Le visiteur est identifié par une empreinte technique qui change chaque mois, sans cookie.</p>
         <div id="dernieres"></div>
+      </div>
+    </section>
+
+    <section id="v-candidatures" class="hidden">
+      <div class="panel">
+        <h2>Candidatures reçues</h2>
+        <p class="sub">Envoyées depuis le formulaire de l'appel à candidatures, en bas de la page d'accueil. Chaque personne a coché l'accord pour être recontactée.</p>
+        <div id="cands"></div>
       </div>
     </section>
 
@@ -191,7 +200,8 @@ function rendre(d){
     ['Nouveaux visiteurs', r.nouveaux || 0],
     ['Visiteurs 24 h', r.visiteurs_24h || 0],
     ['Visiteurs 7 jours', r.visiteurs_7j || 0],
-    ['Messages non traités', d.messages_nouveaux || 0]
+    ['Messages non traités', d.messages_nouveaux || 0],
+    ['Candidatures à rappeler', d.candidatures_nouvelles || 0]
   ].map(function(k){ return '<div class="kpi"><b>' + k[1] + '</b><span>' + k[0] + '</span></div>'; }).join('');
 
   var j = d.jours || [];
@@ -211,6 +221,29 @@ function rendre(d){
     ['Appareil','appareil'],['Navigateur','navigateur'],
     ['Type', 'nouveau', function(l){ return l.nouveau ? '<span class="tag new">nouveau</span>' : '<span class="tag ok">connu</span>'; }]
   ]);
+
+  var COL = { employes:'Employés', agents:'Agents de maîtrise', cadres:'Cadres' };
+  var c = d.candidatures || [];
+  $('#badge-c').innerHTML = d.candidatures_nouvelles ? '<span class="tag new">' + d.candidatures_nouvelles + '</span>' : '';
+  $('#cands').innerHTML = c.length ? c.map(function(x){
+    var tel = x.contact && x.contact.indexOf('@') === -1;
+    var lien = x.contact ? '<a href="' + (tel ? 'tel:' : 'mailto:') + esc(x.contact.replace(/\s/g,'')) + '">' + esc(x.contact) + '</a>' : 'sans contact';
+    return '<div class="msg">' +
+      '<div class="top"><span class="who">' + esc(x.nom) + '</span>' +
+      '<span class="tag ok">' + esc(COL[x.college] || x.college) + '</span>' +
+      '<span class="when">' + esc(x.quand) + '</span>' +
+      (x.statut === 'nouveau' ? '<span class="tag new">à rappeler</span>' : '<span class="tag ok">' + esc(x.statut) + '</span>') +
+      '</div>' +
+      (x.mot ? '<div class="body">' + esc(x.mot) + '</div>' : '') +
+      '<div class="meta">' + lien + ' · ' + esc(x.site || 'lieu non précisé') + ' · ' + esc(x.ville || 'ville inconnue') + '</div>' +
+      '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">' +
+      (x.statut === 'nouveau'
+        ? '<button class="btn mini ghost" onclick="candStatut(' + x.id + ',\'contacte\')">Marquer rappelé</button>'
+        : '<button class="btn mini ghost" onclick="candStatut(' + x.id + ',\'nouveau\')">Remettre à rappeler</button>') +
+      (x.statut !== 'retenu' ? '<button class="btn mini ghost" onclick="candStatut(' + x.id + ',\'retenu\')">Retenu sur la liste</button>' : '') +
+      (x.contact ? '<a class="btn mini ghost" href="' + (tel ? 'tel:' : 'mailto:') + esc(x.contact.replace(/\s/g,'')) + '">' + (tel ? 'Appeler' : 'Écrire') + '</a>' : '') +
+      '</div></div>';
+  }).join('') : '<p style="color:#A79FBB;font-size:13.5px">Aucune candidature reçue pour le moment.</p>';
 
   var m = d.messages || [];
   $('#badge').innerHTML = d.messages_nouveaux ? '<span class="tag new">' + d.messages_nouveaux + '</span>' : '';
@@ -236,6 +269,9 @@ function rendre(d){
 async function statut(id, s){ await api({ action:'statut', id:id, statut:s }); charger(); }
 window.statut = statut;
 
+async function candStatut(id, s){ await api({ action:'cand_statut', id:id, statut:s }); charger(); }
+window.candStatut = candStatut;
+
 $('#go').addEventListener('click', entrer);
 $('#pass').addEventListener('keydown', function(e){ if(e.key === 'Enter') entrer(); });
 $('#refresh').addEventListener('click', charger);
@@ -245,7 +281,7 @@ document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
     document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
     t.classList.add('on');
-    ['vue','visites','messages'].forEach(function(v){
+    ['vue','visites','candidatures','messages'].forEach(function(v){
       document.getElementById('v-' + v).classList.toggle('hidden', v !== t.dataset.v);
     });
   });
