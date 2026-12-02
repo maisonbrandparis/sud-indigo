@@ -414,6 +414,22 @@ header.nav.menu-open .burger b{color:#fff}
 header.nav.menu-open .burger span,header.nav.menu-open .burger span::before,header.nav.menu-open .burger span::after{background:#fff}
 header.nav.menu-open .burger[aria-expanded="true"] span{background:transparent}
 
+/* ---------- menu deroulant des colleges ---------- */
+.nav-drop{position:relative;display:flex;align-items:center}
+.nav-drop>a{display:inline-flex;align-items:center;gap:7px}
+.nav-drop>a i{width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75}
+.nav-drop-m{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:300px;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 26px 54px -20px rgba(20,10,46,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease;z-index:5}
+.nav-drop:hover .nav-drop-m,.nav-drop:focus-within .nav-drop-m{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.nav-drop-m::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:16px}
+.nav-drop-m a,header.nav .nav-drop-m a,header.nav.scrolled .nav-drop-m a{display:block;padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;text-shadow:none}
+.nav-drop-m a:hover,header.nav .nav-drop-m a:hover,header.nav.scrolled .nav-drop-m a:hover{background:rgba(0,163,232,.10);color:var(--bleu-txt)}
+.nav-drop-m a.on,header.nav .nav-drop-m a.on{background:rgba(0,163,232,.09);color:var(--bleu-txt)}
+.nav-drop-m .sep{height:1px;margin:6px 10px;background:var(--line)}
+.mobile a.sub{padding-left:18px;font-size:15.5px;font-weight:500}
+header.nav .mobile a.sub{color:rgba(255,255,255,.80)}
+header.nav.scrolled .mobile a.sub{color:var(--muted)}
+header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
+@media(max-width:1180px){.nav-links{gap:20px}.nav-drop-m{min-width:260px}}
 /* ---------- bulle question + traceur ---------- */
 #bulle{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:9px;padding:13px 19px;border:0;border-radius:999px;background:linear-gradient(120deg,var(--bleu),var(--violet));color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 16px 34px -12px rgba(0,163,232,.65)}
 #bulle:hover{transform:translateY(-2px)}
@@ -451,7 +467,16 @@ header.nav.menu-open .burger[aria-expanded="true"] span{background:transparent}
       <a href="syndicat/">Le syndicat</a>
       <a href="droits/">Vos droits</a>
       <a href="analyses/">Nos analyses</a>
-      <a href="revendications/">Revendications</a>
+      <div class="nav-drop">
+        <a href="revendications/">Revendications <i aria-hidden="true"></i></a>
+        <div class="nav-drop-m">
+          <a href="revendications/">Les six priorités</a>
+          <div class="sep"></div>
+          <a href="employes/">Collège 1 · Ouvriers et employés</a>
+          <a href="agents-de-maitrise/">Collège 2 · Techniciens et agents de maîtrise</a>
+          <a href="cadres/">Collège 3 · Ingénieurs et cadres</a>
+        </div>
+      </div>
       <a href="elections/">Élections</a>
       <a href="contact/">Contact</a>
       <a class="btn btn-primary btn-sm" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">Nous écrire</a>
@@ -463,6 +488,9 @@ header.nav.menu-open .burger[aria-expanded="true"] span{background:transparent}
     <a href="droits/">Vos droits</a>
     <a href="analyses/">Nos analyses</a>
     <a href="revendications/">Revendications</a>
+    <a class="sub" href="employes/">Collège 1 · Ouvriers et employés</a>
+    <a class="sub" href="agents-de-maitrise/">Collège 2 · Techniciens et agents de maîtrise</a>
+    <a class="sub" href="cadres/">Collège 3 · Ingénieurs et cadres</a>
     <a href="elections/">Élections</a>
     <a href="contact/">Contact</a>
     <a class="btn btn-primary" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">Nous écrire</a>
@@ -708,6 +736,9 @@ header.nav.menu-open .burger[aria-expanded="true"] span{background:transparent}
         <a href="./syndicat/">Qui nous sommes</a>
         <a href="./analyses/">Nos analyses</a>
         <a href="./revendications/">Nos revendications</a>
+        <a href="./employes/">Collège 1 · Employés</a>
+        <a href="./agents-de-maitrise/">Collège 2 · Agents de maîtrise</a>
+        <a href="./cadres/">Collège 3 · Cadres</a>
       </div>
       <div>
         <h4>Agir</h4>

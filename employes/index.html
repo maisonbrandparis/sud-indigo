@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Collège 1 · Ouvriers et employés · UNSA Indigo</title>
+<meta name="description" content="Les revendications UNSA pour le collège 1 de l'UES Indigo · agents d'exploitation, téléopérateurs du CNTO, agents de contrôle. Salaire, paniers, sécurité, plannings, carrière.">
+<meta name="theme-color" content="#120823">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Collège 1 · Ouvriers et employés · UNSA Indigo">
+<meta property="og:description" content="Les revendications UNSA pour le collège 1 de l'UES Indigo · agents d'exploitation, téléopérateurs du CNTO, agents de contrôle. Salaire, paniers, sécurité, plannings, carrière.">
+<meta property="og:image" content="https://unsa-indigo.vercel.app/assets/hero.jpg">
+<link rel="icon" href="../assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F8F7F4;
+  --bg2:#EDEEF2;
+  --card:#FFFFFF;
+  --ink:#1A1026;
+  --muted:#5E5468;
+  --muted2:#8B8296;
+  --line:rgba(26,16,38,.13);
+  --line2:rgba(26,16,38,.22);
+  --violet:#4C1B70;
+  --violet2:#6B2A99;
+  --violet-deep:#331052;
+  --bleu:#00A3E8;
+  --bleu2:#35BDF5;
+  --bleu-txt:#0073AC;
+  --magenta:#C9137F;
+  --magenta2:#EE1FA8;
+  --dark:#140A2E;
+  --max:1240px;
+  --shadow:0 1px 2px rgba(20,10,46,.05),0 10px 30px -18px rgba(51,16,82,.28);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --serif:'Instrument Serif','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --logo:url("../assets/logo.png");
+  --logo-white:url("../assets/logo-white.png");
+  --hero:url("../assets/hero.jpg");
+  --hero-mobile:url("../assets/hero-mobile.jpg");
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#F8F7F4;--ink:#1A1026;}}
+:root[data-theme="dark"]{--bg:#F8F7F4;--ink:#1A1026;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(86px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#F8F7F4;color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.62;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+section{position:relative}
+.lg{display:block;aspect-ratio:387/420;background:var(--logo) center/contain no-repeat}
+
+.glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  background:transparent;border-bottom:1px solid rgba(255,255,255,.16);
+  padding-top:env(safe-area-inset-top,0px);
+  transition:background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+header.nav.scrolled{background:rgba(248,247,244,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:var(--line);box-shadow:0 1px 24px rgba(26,16,38,.07)}
+.nav-in{display:flex;align-items:center;gap:18px;height:86px;max-width:1460px;padding-left:clamp(22px,3.6vw,58px);padding-right:clamp(22px,3.6vw,58px)}
+header.nav .brand-lg{background-image:var(--logo-white)}
+header.nav.scrolled .brand-lg{background-image:var(--logo)}
+header.nav .nav-links a{color:rgba(255,255,255,.88)}
+header.nav .nav-links a:hover{color:#fff}
+header.nav.scrolled .nav-links a{color:var(--muted)}
+header.nav.scrolled .nav-links a:hover{color:var(--bleu-txt)}
+header.nav .nav-links a.btn-primary,header.nav.scrolled .nav-links a.btn-primary{color:#fff}
+header.nav .burger{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+header.nav .burger span,header.nav .burger span::before,header.nav .burger span::after{background:#fff}
+header.nav.scrolled .burger{background:#fff;border-color:var(--line2)}
+header.nav.scrolled .burger span,header.nav.scrolled .burger span::before,header.nav.scrolled .burger span::after{background:var(--ink)}
+.mobile{background:#140A24;border-top-color:rgba(255,255,255,.12)}
+.mobile a{color:#fff;border-bottom-color:rgba(255,255,255,.12)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:0 0 auto}
+.brand-lg{height:62px}
+.nav-links{margin-left:auto;display:flex;align-items:center;gap:26px}
+.nav-links a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--muted);transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--bleu-txt)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;text-decoration:none;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .2s ease,background .2s;
+}
+.btn-primary{background:linear-gradient(100deg,var(--bleu) 0%,var(--bleu) 22%,var(--violet));color:#fff;box-shadow:0 10px 26px -12px rgba(0,163,232,.65)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(0,163,232,.8)}
+.btn-ghost{border-color:var(--line2);color:var(--ink);background:#fff}
+.btn-ghost:hover{background:var(--bg2)}
+.btn-light{background:#fff;color:var(--bleu-txt)}
+.btn-light:hover{transform:translateY(-2px)}
+.btn-sm{padding:10px 18px;font-size:14px}
+.nav-links a.btn-primary,.mobile a.btn-primary,.f-grid a.btn-primary{color:#fff}
+.burger{margin-left:auto;display:none;width:46px;height:46px;border-radius:13px;border:1px solid var(--line2);background:#fff;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
+.burger span{display:block;width:18px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:var(--ink)}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.mobile{display:none;border-top:1px solid var(--line);background:#fff;padding:14px 22px 26px}
+.mobile.open{display:block}
+.mobile a{display:block;padding:13px 0;text-decoration:none;font-size:17px;font-weight:600;border-bottom:1px solid var(--line)}
+.mobile .btn{margin-top:18px;width:100%}
+
+/* ---------- hero plein écran ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#0A0616}
+.hero-bg{position:absolute;inset:0;background-image:var(--hero);background-size:cover;background-position:right center;background-repeat:no-repeat}
+.hero-scrim{position:absolute;inset:0;background:
+  linear-gradient(95deg,rgba(8,4,18,.82) 0%,rgba(8,4,18,.60) 32%,rgba(8,4,18,.14) 66%,rgba(8,4,18,.26) 100%),
+  linear-gradient(to top,rgba(8,4,18,.68) 0%,rgba(8,4,18,.06) 48%,rgba(8,4,18,.42) 100%)}
+.hero-in{position:relative;width:100%;max-width:1460px;padding-left:clamp(22px,3.6vw,58px);padding-right:clamp(22px,3.6vw,58px);padding-top:120px;padding-bottom:78px;color:#fff}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);backdrop-filter:blur(8px);
+  font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#fff
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--magenta2);box-shadow:0 0 0 4px rgba(238,31,168,.22)}
+.hero-logo{height:122px;margin:18px 0 2px;background-image:var(--logo-white)}
+h1{font-family:var(--serif);font-size:clamp(40px,5.6vw,76px);line-height:1.04;letter-spacing:-.018em;font-weight:400;margin:10px 0 0;max-width:17ch;color:#fff;text-shadow:0 2px 34px rgba(8,4,18,.6)}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
+h1 .mark{font-style:italic}
+.mark{background:linear-gradient(100deg,#35BDF5,#9DB4FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,1.7vw,18.5px);color:rgba(255,255,255,.82);max-width:62ch;margin:18px 0 0;line-height:1.6}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+.hero .btn-ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.45);color:#fff;backdrop-filter:blur(8px)}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.2)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+@media (max-height:840px){.hero-logo{height:88px;margin-top:14px}h1{font-size:clamp(32px,3.9vw,52px)}.lead{margin-top:14px}.hero-in{padding-top:76px;padding-bottom:62px}.hero-cta{margin-top:22px}.hero-facts{margin-top:18px}}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:13.5px;color:rgba(255,255,255,.78);font-weight:500;backdrop-filter:blur(8px)}
+.chip b{color:#fff;font-weight:700}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:rgba(255,255,255,.62);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.scroll-hint i{display:block;width:1px;height:26px;background:linear-gradient(to bottom,rgba(255,255,255,.7),transparent)}
+
+/* ---------- marquee ---------- */
+.band{border-block:1px solid var(--line);background:linear-gradient(90deg,var(--bleu) 0%,var(--bleu) 18%,var(--violet) 62%,var(--magenta));overflow:hidden}
+.marquee{display:flex;width:max-content;animation:slide 38s linear infinite;padding:15px 0}
+@keyframes slide{to{transform:translateX(-50%)}}
+.marquee span{padding:0 30px;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92);white-space:nowrap}
+.marquee span::after{content:"·";margin-left:30px;color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none}}
+
+/* ---------- sections ---------- */
+.sec{padding:94px 0}
+.sec.alt{background:var(--bg2)}
+.sec.dark{background:linear-gradient(150deg,#00598C,#07294D 48%,#2A1152);color:#EFF4FF;overflow:hidden}
+.sec.dark .sub,.sec.dark p{color:rgba(244,239,255,.74)}
+.sec.dark h2 em{color:rgba(244,239,255,.68)}
+.sec.dark .glow{width:520px;height:520px;background:rgba(0,163,232,.46);bottom:-260px;right:-140px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--bleu-txt);margin:0 0 16px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--bleu),var(--violet2))}
+.sec.dark .kicker{color:#5FD0FF}
+.head{text-align:center;max-width:840px;margin:0 auto 6px}
+.head .kicker{justify-content:center}
+.head .kicker::after{content:"";width:34px;height:2px;background:linear-gradient(90deg,var(--violet2),var(--bleu))}
+.head h2{margin-left:auto;margin-right:auto;max-width:24ch}
+.head .sub{margin-left:auto;margin-right:auto}
+h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,54px);line-height:1.1;letter-spacing:-.015em;font-weight:400;margin:0 0 20px;max-width:22ch}
+h2 em{color:var(--muted)}
+h3{font-size:19.5px;line-height:1.32;letter-spacing:-.02em;font-weight:700;margin:0 0 10px}
+p{margin:0 0 16px}
+.sub{color:var(--muted);max-width:68ch;font-size:17.5px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{padding:28px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,10,46,.05),0 20px 40px -22px rgba(51,16,82,.5)}
+.card p{color:var(--muted);font-size:15.5px;margin:0}
+a.droit-card{text-decoration:none;display:block}
+a.droit-card h3{transition:color .2s}
+a.droit-card:hover h3{color:var(--bleu-txt)}
+.droits-grid{gap:16px}
+.card .num{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--bleu-txt);display:block;margin-bottom:14px}
+.stat{padding:30px 26px;border-radius:20px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(34px,4.6vw,44px);line-height:1;letter-spacing:-.04em;font-weight:800;color:var(--bleu-txt)}
+.stat span{display:block;margin-top:12px;font-size:14px;color:var(--muted);line-height:1.5}
+
+/* ---------- contact perso ---------- */
+.person{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:stretch}
+.person-card{padding:34px;border-radius:24px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
+.person-card .role{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu-txt)}
+.person-card .name{font-size:clamp(26px,3.4vw,34px);font-weight:800;letter-spacing:-.03em;margin:10px 0 6px;line-height:1.1}
+.person-card .job{color:var(--muted);margin:0 0 22px}
+.contact-row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px;word-break:break-word}
+.contact-row .ic{flex:0 0 38px;height:38px;border-radius:11px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:17px}
+.contact-row a{text-decoration:none;font-weight:600;color:var(--ink);overflow-wrap:anywhere;word-break:break-word;display:inline-block;max-width:100%}
+.contact-row a:hover{color:var(--bleu-txt)}
+.contact-row small{display:block;color:var(--muted2);font-weight:500;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+
+/* ---------- timeline ---------- */
+.tl{border-left:2px solid var(--line);padding-left:30px;margin-top:34px;display:grid;gap:34px}
+.tl-item{position:relative}
+.tl-item::before{content:"";position:absolute;left:-39px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--bleu)}
+.tl-item.hot::before{background:var(--magenta);border-color:var(--magenta);box-shadow:0 0 0 6px rgba(201,19,127,.14)}
+.tl-date{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bleu-txt)}
+.tl-item h3{margin:8px 0 6px}
+.tl-item p{color:var(--muted);font-size:15.5px;margin:0}
+
+/* ---------- accordéon ---------- */
+details.acc{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+details.acc[open]{border-color:rgba(0,163,232,.42)}
+details.acc summary{list-style:none;cursor:pointer;padding:22px 56px 22px 24px;position:relative;font-size:17.5px;font-weight:700;letter-spacing:-.015em}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--bleu-txt);line-height:1}
+details.acc[open] summary::after{content:"–"}
+.acc-body{padding:0 24px 24px;color:var(--muted);font-size:15.5px}
+.acc-body p{margin:0 0 14px}
+.acc-body ul{margin:0 0 14px;padding-left:20px}
+.acc-body li{margin-bottom:8px}
+.acc-body strong{color:var(--ink);font-weight:700}
+.ref{display:inline-block;margin-top:6px;font-size:12.5px;color:var(--muted2);border-top:1px solid var(--line);padding-top:12px;width:100%;line-height:1.6}
+
+/* ---------- analyses ---------- */
+.fact{display:flex;gap:24px;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.14);align-items:flex-start}
+.fact:last-child{border-bottom:0}
+.fact .big{flex:0 0 auto;min-width:170px;font-size:clamp(24px,3.4vw,32px);font-weight:800;letter-spacing:-.03em;color:#5FD0FF}
+.fact h3{margin:0;color:#fff}
+.fact p{margin:6px 0 0;font-size:15.5px}
+.note{font-size:13.5px;color:var(--muted2);margin-top:22px}
+.sec.dark .note{color:rgba(244,239,255,.52)}
+
+/* ---------- bloc contact ---------- */
+.join{border-radius:26px;padding:clamp(30px,5vw,56px);background:linear-gradient(130deg,var(--bleu) 0%,var(--bleu) 14%,var(--violet) 64%,var(--magenta));color:#fff;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,88,140,.55)}
+.join h2{color:#fff}
+.join h2 em{color:rgba(255,255,255,.72)}
+.join .kicker{color:rgba(255,255,255,.9)}
+.join .kicker::before{background:rgba(255,255,255,.7)}
+.join h3{color:#fff}
+.steps{display:grid;gap:16px;margin:30px 0 0}
+.step{display:flex;gap:16px;align-items:flex-start}
+.step b{flex:0 0 32px;height:32px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.step p{margin:4px 0 0;color:rgba(255,255,255,.85);font-size:15.5px}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:60px 0 40px;background:var(--bg2)}
+.f-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:34px}
+.f-grid h4{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin:0 0 16px;font-weight:800}
+.f-grid a{display:block;text-decoration:none;color:var(--muted);font-size:15px;padding:5px 0;transition:color .2s;word-break:break-word}
+.f-grid a:hover{color:var(--bleu-txt)}
+footer .logo-f{height:74px;margin-bottom:18px}
+.legal{margin-top:42px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted2);display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+.legal-doc{margin-top:26px}
+.legal-doc .acc-body{font-size:14px}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr}
+  .person{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .nav-links{display:none}
+  .burger{display:flex}
+  .brand-lg{height:54px}
+  .sec{padding:66px 0}
+  .hero{min-height:calc(100svh - 80px)}
+  .hero-bg{background-image:var(--hero-mobile);background-position:center top}
+  .hero-scrim{background:linear-gradient(to top,rgba(8,4,18,.97) 0%,rgba(8,4,18,.94) 60%,rgba(8,4,18,.62) 74%,rgba(8,4,18,.18) 88%,rgba(8,4,18,.38) 100%)}
+  .nav-in{height:74px}
+  .hero-in{padding-top:104px;padding-bottom:52px}
+  .hero-logo{margin-top:12px}
+  .hero-logo{display:none}
+  .hero .lead{margin-top:14px;font-size:15.5px}
+  .hero-cta{margin-top:20px;gap:10px}
+  .hero-facts{margin-top:16px}
+  .hero-facts{gap:8px}
+  .hero-facts .chip:nth-child(1),.hero-facts .chip:nth-child(2){display:none}
+  .chip{font-size:12.5px;padding:8px 13px}
+  .scroll-hint{display:none}
+  .contact-row{font-size:14.5px}
+  .person-card{padding:26px}
+  .g2,.g4{grid-template-columns:1fr}
+  .fact{flex-direction:column;gap:6px}
+  .fact .big{min-width:0}
+  .f-grid{grid-template-columns:1fr}
+  .legal{flex-direction:column;gap:8px}
+}
+/* ---------- page Vos droits ---------- */
+.page-hero{position:relative;background:#120A24;overflow:hidden;padding:150px 0 76px}
+.page-hero-bg{position:absolute;inset:0;background:
+  radial-gradient(1000px 520px at 78% 15%,rgba(0,163,232,.46),transparent 62%),
+  radial-gradient(900px 600px at 10% 90%,rgba(107,42,153,.40),transparent 62%),
+  linear-gradient(160deg,#0A2342,#0D1430 52%,#2A1152)}
+.page-hero-in{position:relative;max-width:1460px;padding-left:clamp(22px,3.6vw,58px);padding-right:clamp(22px,3.6vw,58px);color:#fff}
+.page-hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,66px);line-height:1.06;font-weight:400;letter-spacing:-.015em;color:#fff;margin:14px 0 0;max-width:19ch}
+.page-hero .lead{color:rgba(255,255,255,.78);max-width:64ch;margin-top:20px}
+.page-hero .btn-ghost{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.42);color:#fff}
+.crumb{display:flex;gap:10px;align-items:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.55)}
+.crumb a{text-decoration:none;color:rgba(255,255,255,.8)}
+.crumb a:hover{color:#fff}
+.doc-sec{padding-top:64px}
+.doc{display:grid;grid-template-columns:262px 1fr;gap:60px;align-items:start;max-width:1240px}
+.toc{position:sticky;top:112px}
+.toc-title{font-size:12px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--bleu-txt);margin:0 0 14px}
+.toc-group{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin:20px 0 6px}
+.toc a{display:block;padding:7px 0 7px 14px;border-left:2px solid var(--line);text-decoration:none;font-size:14.5px;color:var(--muted);transition:border-color .2s,color .2s}
+.toc a:hover{color:var(--bleu-txt);border-left-color:var(--bleu)}
+.toc a.on{color:var(--ink);font-weight:600;border-left-color:var(--bleu)}
+.toc a.btn-primary{color:#fff;border-left:0;padding:10px 18px}
+.toc-cta{margin-top:28px;padding:20px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.toc-cta p{font-size:14.5px;color:var(--muted);margin:0 0 14px}
+.fiches{min-width:0}
+.fiche{padding:0 0 54px;margin-bottom:54px;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.fiche:last-of-type{border-bottom:0}
+.fiche-num{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--bleu-txt)}
+.fiche h2{margin:14px 0 16px;max-width:26ch;font-size:clamp(27px,3.1vw,38px)}
+.chapeau{font-size:18px;line-height:1.62;color:var(--ink);max-width:70ch}
+.fiche h3{margin:30px 0 12px;font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--bleu-txt)}
+.fiche ul{margin:0 0 16px;padding-left:22px;color:var(--muted)}
+.fiche li{margin-bottom:10px;max-width:74ch}
+.fiche li b,.fiche p b{color:var(--ink);font-weight:700}
+.fiche p{color:var(--muted);max-width:74ch}
+.callout{margin:24px 0;padding:24px 26px;border-radius:18px;background:linear-gradient(135deg,rgba(0,163,232,.12),rgba(107,42,153,.08));border:1px solid rgba(0,163,232,.26)}
+.callout b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--bleu-txt);margin-bottom:8px}
+.callout p{margin:0;color:var(--ink);font-size:15.5px}
+.fiche .ref{display:block;margin-top:22px;font-size:12.5px;color:var(--muted2);border-top:1px solid var(--line);padding-top:12px;line-height:1.6;max-width:none}
+.fiche-end{padding:34px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);text-align:center}
+.fiche-end h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 8px;text-transform:none;letter-spacing:-.01em;color:var(--ink)}
+.fiche-end p{color:var(--muted);margin:0 0 20px}
+.fiche-end .hero-cta{justify-content:center;margin-top:0}
+.nav-links a.current{color:#fff;font-weight:700}
+header.nav.scrolled .nav-links a.current{color:var(--bleu-txt)}
+@media (max-width:980px){
+  .doc{grid-template-columns:1fr;gap:34px}
+  .toc{position:static;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  .toc a{display:inline-block;border-left:0;border-bottom:2px solid var(--line);margin:0 10px 8px 0;padding:4px 0}
+  .toc-group{margin-top:14px}
+}
+@media (max-width:760px){
+  .page-hero{padding:118px 0 56px}
+  .fiche{padding-bottom:40px;margin-bottom:40px}
+  .chapeau{font-size:16.5px}
+}
+
+
+/* ---------- nav lisible sur image ---------- */
+header.nav{background:linear-gradient(to bottom,rgba(8,4,18,.78),rgba(8,4,18,.25) 60%,rgba(8,4,18,0));border-bottom:0}
+header.nav .nav-links a{text-shadow:0 1px 12px rgba(8,4,18,.6)}
+header.nav.scrolled{border-bottom:1px solid var(--line)}
+header.nav.scrolled .nav-links a{text-shadow:none}
+/* ---------- pages internes ---------- */
+.doc-narrow{max-width:860px}
+.doc-narrow h2{max-width:24ch}
+.doc-narrow p,.doc-narrow li{color:var(--muted)}
+.doc-narrow .chapeau{color:var(--ink);font-size:18px;line-height:1.62}
+.doc-narrow h2{margin-top:0}
+.doc-narrow h2 + p,.doc-narrow .chapeau + p{margin-top:0}
+ul.plain{list-style:none;padding:0;margin:0 0 18px}
+ul.plain li{position:relative;padding-left:26px;margin-bottom:12px;color:var(--muted);max-width:74ch}
+ul.plain li::before{content:"";position:absolute;left:4px;top:11px;width:7px;height:7px;border-radius:50%;background:linear-gradient(120deg,var(--bleu),var(--violet2) 85%)}
+ul.plain li b{color:var(--ink)}
+.mesure{margin-top:22px;padding:16px 20px;border-radius:14px;background:rgba(0,163,232,.09);border:1px solid rgba(0,163,232,.26);color:var(--ink);font-size:15.5px;max-width:74ch}
+.mesure b{color:var(--bleu-txt)}
+.qa{padding:18px 0;border-bottom:1px solid var(--line);max-width:74ch}
+.qa:last-of-type{border-bottom:0}
+.qa b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.qa p{margin:0;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:24px 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tbl th{text-align:left;padding:14px 16px;background:rgba(0,163,232,.08);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);font-weight:800}
+.tbl td{padding:14px 16px;border-top:1px solid var(--line);color:var(--muted)}
+.tbl td.ok{color:var(--bleu-txt);font-weight:700}
+.tbl td.ko{color:var(--magenta);font-weight:700}
+.next-cta{background:linear-gradient(130deg,var(--bleu) 0%,var(--bleu) 14%,var(--violet) 64%,var(--magenta));color:#fff;padding:clamp(34px,5vw,56px) 0}
+.next-cta h2{color:#fff;margin:0 0 10px;max-width:22ch}
+.next-cta p{color:rgba(255,255,255,.85);max-width:58ch;margin:0 0 24px}
+.next-cta .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.next-cta .btn-light{background:#fff;color:var(--bleu-txt)}
+.page-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.page-nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-size:13.5px;font-weight:600}
+.page-nav a:hover{background:rgba(255,255,255,.18)}
+/* ---------- menu mobile ---------- */
+.burger{gap:9px;width:auto;min-height:46px;padding:0 15px}
+.burger b{font-size:14px;font-weight:800;letter-spacing:.02em;line-height:1}
+header.nav .burger{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+header.nav .burger b{color:#fff}
+header.nav.scrolled .burger{background:#fff;border-color:var(--line2);color:var(--ink)}
+header.nav.scrolled .burger b{color:var(--ink)}
+header.nav.menu-open{background:#140A24}
+.burger span{transition:background .2s}
+.burger[aria-expanded="true"] span{background:transparent!important}
+.burger[aria-expanded="true"] span::before{transform:rotate(45deg);top:0}
+.burger[aria-expanded="true"] span::after{transform:rotate(-45deg);top:0}
+header.nav .mobile{background:#140A24;border-top:1px solid rgba(255,255,255,.16);max-height:calc(100svh - 74px);overflow-y:auto;padding:10px 22px 30px;box-shadow:0 24px 40px -18px rgba(8,4,18,.6)}
+header.nav .mobile a{color:#fff;border-bottom:1px solid rgba(255,255,255,.14);font-size:17.5px;font-weight:600;padding:15px 2px}
+header.nav .mobile a:last-of-type{border-bottom:0}
+header.nav .mobile a.btn-primary{color:#fff;border-bottom:0;justify-content:center}
+header.nav.scrolled .mobile{background:#fff;border-top-color:var(--line)}
+header.nav.scrolled .mobile a{color:var(--ink);border-bottom-color:var(--line)}
+header.nav.scrolled .mobile a.btn-primary{color:#fff}
+header.nav.menu-open{background:#140A24;box-shadow:none}
+header.nav.menu-open .brand-lg{background-image:var(--logo-white)}
+header.nav.menu-open .mobile{background:#140A24;border-top-color:rgba(255,255,255,.16)}
+header.nav.menu-open .mobile a{color:#fff;border-bottom-color:rgba(255,255,255,.14)}
+header.nav.menu-open .mobile a.btn-primary{color:#fff}
+header.nav.menu-open .burger{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5);color:#fff}
+header.nav.menu-open .burger b{color:#fff}
+header.nav.menu-open .burger span,header.nav.menu-open .burger span::before,header.nav.menu-open .burger span::after{background:#fff}
+header.nav.menu-open .burger[aria-expanded="true"] span{background:transparent}
+
+/* ---------- menu deroulant des colleges ---------- */
+.nav-drop{position:relative;display:flex;align-items:center}
+.nav-drop>a{display:inline-flex;align-items:center;gap:7px}
+.nav-drop>a i{width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75}
+.nav-drop-m{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-6px);min-width:300px;padding:8px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 26px 54px -20px rgba(20,10,46,.42);opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease;z-index:5}
+.nav-drop:hover .nav-drop-m,.nav-drop:focus-within .nav-drop-m{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.nav-drop-m::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:16px}
+.nav-drop-m a,header.nav .nav-drop-m a,header.nav.scrolled .nav-drop-m a{display:block;padding:10px 14px;border-radius:10px;font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;text-shadow:none}
+.nav-drop-m a:hover,header.nav .nav-drop-m a:hover,header.nav.scrolled .nav-drop-m a:hover{background:rgba(0,163,232,.10);color:var(--bleu-txt)}
+.nav-drop-m a.on,header.nav .nav-drop-m a.on{background:rgba(0,163,232,.09);color:var(--bleu-txt)}
+.nav-drop-m .sep{height:1px;margin:6px 10px;background:var(--line)}
+.mobile a.sub{padding-left:18px;font-size:15.5px;font-weight:500}
+header.nav .mobile a.sub{color:rgba(255,255,255,.80)}
+header.nav.scrolled .mobile a.sub{color:var(--muted)}
+header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
+@media(max-width:1180px){.nav-links{gap:20px}.nav-drop-m{min-width:260px}}
+/* ---------- bulle question + traceur ---------- */
+#bulle{position:fixed;right:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:9px;padding:13px 19px;border:0;border-radius:999px;background:linear-gradient(120deg,var(--bleu),var(--violet));color:#fff;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 16px 34px -12px rgba(0,163,232,.65)}
+#bulle:hover{transform:translateY(-2px)}
+#bulle svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bulle.off{display:none}
+#boite{position:fixed;right:18px;bottom:18px;z-index:81;width:min(380px,calc(100vw - 32px));max-height:min(620px,calc(100svh - 36px));overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 34px 70px -24px rgba(26,16,38,.45);display:none}
+#boite.on{display:block}
+#boite .bt{padding:18px 20px 14px;background:linear-gradient(130deg,var(--bleu) 0%,var(--bleu) 16%,var(--violet) 66%,var(--magenta));color:#fff;border-radius:22px 22px 0 0;position:relative}
+#boite .bt b{display:block;font-size:16.5px;font-weight:800}
+#boite .bt span{font-size:13px;color:rgba(255,255,255,.88);display:block;margin-top:4px;line-height:1.5}
+#boite .fermer{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:16px;cursor:pointer;line-height:1}
+#boite .bc{padding:18px 20px 22px}
+#boite label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);margin:0 0 6px}
+#boite input,#boite select,#boite textarea{width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;margin-bottom:13px}
+#boite textarea{min-height:104px;resize:vertical}
+#boite .coche{display:flex;gap:9px;align-items:flex-start;margin:2px 0 14px;font-size:13.5px;color:var(--muted);line-height:1.5}
+#boite .coche input{width:17px;height:17px;margin:2px 0 0;flex:0 0 auto}
+#boite .env{width:100%;border:0;border-radius:999px;padding:13px;font-family:inherit;font-size:15px;font-weight:800;color:#fff;background:linear-gradient(120deg,var(--bleu),var(--violet));cursor:pointer}
+#boite .pied{font-size:12px;color:var(--muted2);margin:12px 0 0;line-height:1.55}
+#boite .etat{font-size:13.5px;margin:10px 0 0;min-height:18px}
+#boite .etat.ko{color:#B91C1C}
+#boite .ok{text-align:center;padding:14px 4px}
+#boite .ok b{display:block;font-size:17px;margin-bottom:8px}
+#boite .ok p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+#piege{position:absolute;left:-9999px;opacity:0}
+@media(max-width:520px){#bulle{right:12px;bottom:12px;padding:12px 17px;font-size:14px}#boite{right:10px;left:10px;bottom:10px;width:auto}}
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="UNSA Indigo, accueil"><span class="lg brand-lg" role="img" aria-label="UNSA Indigo"></span></a>
+    <nav class="nav-links">
+      <a href="../syndicat/">Le syndicat</a>
+      <a href="../droits/">Vos droits</a>
+      <a href="../analyses/">Nos analyses</a>
+      <div class="nav-drop">
+        <a href="../revendications/" class="current">Revendications <i aria-hidden="true"></i></a>
+        <div class="nav-drop-m">
+          <a href="../revendications/">Les six priorités</a>
+          <div class="sep"></div>
+          <a href="../employes/" class="on">Collège 1 · Ouvriers et employés</a>
+          <a href="../agents-de-maitrise/">Collège 2 · Techniciens et agents de maîtrise</a>
+          <a href="../cadres/">Collège 3 · Ingénieurs et cadres</a>
+        </div>
+      </div>
+      <a href="../elections/">Élections</a>
+      <a href="../contact/">Contact</a>
+      <a class="btn btn-primary btn-sm" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">Nous écrire</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false"><span></span><b>Menu</b></button>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="../syndicat/">Le syndicat</a>
+    <a href="../droits/">Vos droits</a>
+    <a href="../analyses/">Nos analyses</a>
+    <a href="../revendications/">Revendications</a>
+    <a class="sub" href="../employes/">Collège 1 · Ouvriers et employés</a>
+    <a class="sub" href="../agents-de-maitrise/">Collège 2 · Techniciens et agents de maîtrise</a>
+    <a class="sub" href="../cadres/">Collège 3 · Ingénieurs et cadres</a>
+    <a href="../elections/">Élections</a>
+    <a href="../contact/">Contact</a>
+    <a class="btn btn-primary" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">Nous écrire</a>
+  </div>
+</header>
+<main id="top">
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="wrap page-hero-in">
+    <nav class="crumb"><a href="../">Accueil</a><span>·</span><a href="../revendications/">Revendications</a><span>·</span><span>Collège 1 · Employés</span></nav>
+    <h1>Collège 1, <em class="mark">ouvriers et employés.</em></h1>
+    <p class="lead">Agents d'exploitation et de parking, téléopératrices et téléopérateurs du CNTO, agents d'accueil, agents de contrôle du stationnement chez Streeteo et Moovia, agents de propreté. Le collège le plus nombreux de l'UES, environ 1 200 salariés selon la répartition annoncée. C'est là que les écarts de salaire se creusent le plus vite, et c'est là que nous mettons le plus de moyens.</p>
+    <div class="page-nav"><a href="../agents-de-maitrise/">Collège 2 · Agents de maîtrise</a><a href="../cadres/">Collège 3 · Cadres</a><a href="../revendications/">Les six priorités</a><a href="../elections/">Élections</a><a href="../contact/">Contact</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap doc-narrow">
+    <p class="kicker">01 · Salaire</p>
+    <h2>Une augmentation en euros, qui s'ajoute à la convention collective</h2>
+    <p class="chapeau">C'est le point numéro un du collège 1, parce que c'est le seul collège où l'augmentation d'entreprise est presque entièrement absorbée par la mise à niveau au minimum conventionnel.</p>
+    <ul class="plain">
+      <li>Une augmentation générale exprimée <b>en euros</b>, pas en pourcentage.</li>
+      <li>Une clause écartant expressément l'absorption de la revalorisation conventionnelle par l'augmentation d'entreprise, afin que les deux s'ajoutent réellement.</li>
+      <li>Le rétablissement du plancher en euros, qui figurait dans les accords de 2022 et 2025 et ne figure plus dans celui de 2026.</li>
+      <li>Un rattrapage pour les salariés restés plusieurs années sans aucune mesure individuelle.</li>
+    </ul>
+    <div class="callout"><b>Pourquoi ça vous concerne en premier</b><p>Un salarié payé au minimum de son échelon est d'abord remis au nouveau minimum de la grille. Cette mise à niveau absorbe l'augmentation générale, les deux ne s'additionnent pas. Un salarié payé au-dessus du minimum, lui, reçoit bien l'augmentation d'entreprise. Le mécanisme est licite tant qu'un accord ne l'écarte pas. Nous demandons qu'il l'écarte.</p></div>
+    <p class="mesure"><b>Comment on le mesure</b> · l'écart entre le minimum conventionnel et le salaire de base réel, échelon par échelon, avant et après accord.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap doc-narrow">
+    <p class="kicker">02 · Frais et paniers</p>
+    <h2>Ce que vous avancez doit vous être remboursé</h2>
+    <p class="chapeau">Repas de nuit, trajets, matériel, connexion à domicile. Ce sont des frais professionnels, pas des charges personnelles.</p>
+    <ul class="plain">
+      <li>L'application pleine et entière de l'indemnité de panier de nuit prévue par la convention collective des services de l'automobile, fixée à 6,09 € par l'avenant en vigueur.</li>
+      <li>Le versement du forfait de télétravail admis par l'URSSAF, 2,70 € par jour dans la limite de 59,40 € par mois, porté à 3,30 € par jour dès lors qu'un accord collectif le prévoit.</li>
+      <li>Une dotation en matériel correcte, chaussures, tenue et équipement de protection fournis et remplacés sans discussion.</li>
+      <li>La prise en charge des trajets imposés entre deux sites sur une même vacation.</li>
+    </ul>
+    <p class="mesure"><b>Comment on le mesure</b> · la présence effective de chaque ligne sur le bulletin de paie.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap doc-narrow">
+    <p class="kicker">03 · Sécurité</p>
+    <h2>Une agression n'est pas un risque du métier</h2>
+    <p class="chapeau">Travail de nuit, travail isolé, usagers bloqués, incivilités, agressions. Le collège 1 est celui qui encaisse physiquement.</p>
+    <ul class="plain">
+      <li>Une prime versée pour chaque agression déclarée.</li>
+      <li>Un droit de retrait garanti, sans sanction ni retenue, pour le salarié qui se protège.</li>
+      <li>Des engagements chiffrés sur le travail isolé et sur le travail de nuit, avec un effectif minimum par site et par tranche horaire.</li>
+      <li>Un suivi des incidents présenté à chaque réunion du comité, site par site et sans donnée nominative.</li>
+      <li>L'inscription réelle des risques d'agression et du travail isolé dans le document unique d'évaluation des risques, avec un plan d'action qui suit.</li>
+    </ul>
+    <p class="mesure"><b>Comment on le mesure</b> · le nombre d'agressions déclarées, le nombre d'accidents du travail reconnus, et le délai moyen de traitement.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap doc-narrow">
+    <p class="kicker">04 · Horaires</p>
+    <h2>Des plannings qu'on peut organiser sa vie autour</h2>
+    <p class="chapeau">Amplitudes, changements de dernière minute, dimanches, jours fériés. Un planning annoncé la veille coûte une garde d'enfant ou un rendez-vous médical.</p>
+    <ul class="plain">
+      <li>Un délai de prévenance écrit et respecté pour toute modification de planning.</li>
+      <li>Le respect du repos quotidien de 11 heures consécutives et du repos hebdomadaire de 35 heures consécutives, vérifié et non simplement affirmé.</li>
+      <li>Une majoration et un volontariat réels pour les dimanches et les jours fériés.</li>
+      <li>Un accès au temps partiel choisi, et la priorité légale de passage à temps plein pour qui le demande.</li>
+      <li>Le remplacement des absents, plutôt que la répétition des vacations en sous-effectif.</li>
+    </ul>
+    <p class="mesure"><b>Comment on le mesure</b> · le nombre de modifications de planning hors délai, relevé chaque mois et présenté en réunion.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap doc-narrow">
+    <p class="kicker">05 · Téléopération</p>
+    <h2>Reconnaître le métier du CNTO</h2>
+    <p class="chapeau">Des centaines de parcs supervisés, les usagers bloqués, les secours à guider, les appels difficiles, la nuit. Une responsabilité réelle, classée comme un poste d'exécution.</p>
+    <ul class="plain">
+      <li>Une fiche métier dédiée au téléopérateur, distincte de l'accueil généraliste.</li>
+      <li>Une revalorisation d'échelon qui tienne compte de la responsabilité réelle et des qualifications imposées, SSIAP et SST compris.</li>
+      <li>Le télétravail réellement ouvert aux fonctions qui s'exercent déjà intégralement à distance.</li>
+      <li>Une information complète sur le dispositif d'écoute et d'enregistrement des appels · finalités, information individuelle, durées de conservation, consultation du comité.</li>
+      <li>Un effectif de nuit suffisant pour que personne ne reste seul face à une urgence.</li>
+    </ul>
+    <p class="mesure"><b>Comment on le mesure</b> · l'existence de la fiche métier dans la classification, et le positionnement d'échelon effectif des équipes concernées.</p>
+  </div>
+</section>
+
+<section class="sec alt">
+  <div class="wrap doc-narrow">
+    <p class="kicker">06 · Carrière</p>
+    <h2>Quinze ans au même échelon, ce n'est pas une carrière</h2>
+    <p class="chapeau">Dans le collège 1, beaucoup de salariés n'ont jamais eu d'augmentation individuelle depuis leur embauche.</p>
+    <ul class="plain">
+      <li>Un entretien professionnel réellement tenu, avec un compte rendu écrit remis au salarié.</li>
+      <li>Une perspective d'échelon lisible, avec des critères connus à l'avance.</li>
+      <li>Un accès prioritaire à la formation qualifiante, et pas seulement aux recyclages obligatoires.</li>
+      <li>Une passerelle vers le collège 2 pour les salariés qui encadrent déjà dans les faits.</li>
+      <li>La publication annuelle de la répartition des mesures individuelles par catégorie et par sexe.</li>
+    </ul>
+    <p class="mesure"><b>Comment on le mesure</b> · le nombre de salariés sans aucune mesure individuelle depuis plus de trois ans, par site et par métier.</p>
+  </div>
+</section>
+
+<section class="next-cta">
+  <div class="wrap">
+    <h2>Votre situation n'est pas dans cette liste ?</h2>
+    <p>Écrivez-nous, même de façon anonyme. Ce que vous remontez alimente directement ce que nous portons en réunion.</p>
+    <div class="hero-cta" style="margin-top:0">
+      <a class="btn btn-light" href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">lahouaria.ameurmessaoud-unsa@group-indigo.com</a>
+      <a class="btn btn-ghost" href="tel:+33614912105">06 14 91 21 05</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <span class="lg logo-f" role="img" aria-label="UNSA Indigo"></span>
+        <p style="color:var(--muted);font-size:15px;max-width:38ch">Section syndicale UNSA des salariées et salariés de l'UES Indigo. Site d'information syndicale, sans lien avec la direction de l'entreprise.</p>
+      </div>
+      <div>
+        <h4>Le syndicat</h4>
+        <a href="../syndicat/">Qui nous sommes</a>
+        <a href="../analyses/">Nos analyses</a>
+        <a href="../revendications/">Nos revendications</a>
+        <a href="../employes/">Collège 1 · Employés</a>
+        <a href="../agents-de-maitrise/">Collège 2 · Agents de maîtrise</a>
+        <a href="../cadres/">Collège 3 · Cadres</a>
+      </div>
+      <div>
+        <h4>Agir</h4>
+        <a href="../droits/">Vos droits</a>
+        <a href="../elections/">Élections CSE 2027</a>
+        <a href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">Nous écrire</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="tel:+33614912105">06 14 91 21 05</a>
+        <a href="mailto:lahouaria.ameurmessaoud-unsa@group-indigo.com">lahouaria.ameurmessaoud-unsa@group-indigo.com</a>
+        <a href="../mentions-legales/">Mentions légales</a>
+        <a href="../confidentialite/">Confidentialité</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 UNSA Indigo · UNSA, Union nationale des syndicats autonomes</span>
+      <span>Publication syndicale indépendante · article L.2142-5 du code du travail. Elle n'engage pas l'employeur et ne reflète pas sa position. Chiffres issus de documents publics.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="bulle" type="button" aria-label="Poser une question à UNSA Indigo">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.7L3 21l1.9-5A8.3 8.3 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>
+  Une question ?
+</button>
+<div id="boite" role="dialog" aria-label="Poser une question">
+  <div class="bt">
+    <button class="fermer" id="bfermer" aria-label="Fermer">&#10005;</button>
+    <b>Posez votre question</b>
+    <span>Paie, planning, sécurité, sanction, droits. Réponse sous 48 heures. Vous pouvez écrire sans donner votre nom.</span>
+  </div>
+  <div class="bc" id="bcorps">
+    <label for="bsujet">Sujet</label>
+    <select id="bsujet">
+      <option>Salaire, paie, prime</option>
+      <option>Planning, temps de travail</option>
+      <option>Sécurité, agression, matériel</option>
+      <option>Sanction, convocation, litige</option>
+      <option>Harcèlement, conditions de travail</option>
+      <option>Télétravail</option>
+      <option>Élections du CSE</option>
+      <option>Autre</option>
+    </select>
+    <label for="bmsg">Votre message</label>
+    <textarea id="bmsg" placeholder="Décrivez votre situation, même brièvement."></textarea>
+    <div class="coche"><input type="checkbox" id="banon"><label for="banon" style="text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:500;color:var(--muted);margin:0">Envoyer sans donner mon nom ni mes coordonnées</label></div>
+    <div id="bident">
+      <label for="bnom">Votre nom</label>
+      <input id="bnom" placeholder="Prénom et nom" autocomplete="name">
+      <label for="bcontact">Email ou téléphone</label>
+      <input id="bcontact" placeholder="Pour que nous puissions vous répondre" autocomplete="email">
+    </div>
+    <input id="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="env" id="benv" type="button">Envoyer</button>
+    <p class="etat" id="betat"></p>
+    <p class="pied">Message reçu uniquement par la section syndicale. Rien n'est transmis à l'employeur. Vous pouvez aussi écrire à lahouaria.ameurmessaoud-unsa@group-indigo.com ou appeler le 06 14 91 21 05.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('mobile');
+  b.addEventListener('click',function(){
+    var open=m.classList.toggle('open');
+    b.setAttribute('aria-expanded',open?'true':'false');
+    b.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');
+    document.querySelector('header.nav').classList.toggle('menu-open',open);
+  });
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');b.setAttribute('aria-expanded','false');document.querySelector('header.nav').classList.remove('menu-open');});});
+  var nav=document.querySelector('header.nav');
+  var onScroll=function(){ nav.classList.toggle('scrolled', window.scrollY>60); };
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
+    els.forEach(function(el,i){ el.style.transitionDelay=(Math.min(i%4,3)*70)+'ms'; io.observe(el); });
+  } else { els.forEach(function(el){el.classList.add('in');}); }
+  var secs=[].slice.call(document.querySelectorAll('.fiche'));
+  var links=[].slice.call(document.querySelectorAll('.toc a'));
+  if('IntersectionObserver' in window && secs.length){
+    var so=new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){
+        links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href')==='#'+e.target.id); });
+      }});
+    },{rootMargin:'-120px 0px -70% 0px'});
+    secs.forEach(function(s){so.observe(s);});
+  }
+})();
+
+(function(){
+  var b=document.getElementById('bulle'),x=document.getElementById('boite');
+  if(!b) return;
+  function ouvrir(o){ x.classList.toggle('on',o); b.classList.toggle('off',o); if(o){ var t=document.getElementById('bmsg'); if(t) t.focus(); } }
+  b.addEventListener('click',function(){ouvrir(true);});
+  document.getElementById('bfermer').addEventListener('click',function(){ouvrir(false);});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') ouvrir(false); });
+  document.querySelectorAll('a[href$="#question"],a[data-question]').forEach(function(a){
+    a.addEventListener('click',function(e){e.preventDefault();ouvrir(true);});
+  });
+  var anon=document.getElementById('banon'),ident=document.getElementById('bident');
+  anon.addEventListener('change',function(){ ident.style.display=anon.checked?'none':'block'; });
+  var env=document.getElementById('benv'),etat=document.getElementById('betat');
+  env.addEventListener('click',async function(){
+    var msg=document.getElementById('bmsg').value.trim();
+    etat.className='etat';
+    if(msg.length<5){ etat.className='etat ko'; etat.textContent='Écrivez quelques mots de plus.'; return; }
+    env.disabled=true; env.textContent='Envoi...';
+    try{
+      var r=await fetch('/api/msg',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        sujet:document.getElementById('bsujet').value,
+        message:msg,
+        anonyme:anon.checked,
+        nom:document.getElementById('bnom').value,
+        contact:document.getElementById('bcontact').value,
+        site:document.getElementById('piege').value,
+        chemin:location.pathname
+      })});
+      var d=await r.json();
+      if(d.ok){
+        document.getElementById('bcorps').innerHTML='<div class="ok"><b>Message bien reçu.</b><p>Nous répondons sous 48 heures.'+(anon.checked?' Votre message est anonyme, nous ne pourrons pas vous recontacter directement · le sujet sera traité et, si nécessaire, porté en réunion sans citer personne.':'')+'</p></div>';
+      } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
+    }catch(err){ etat.className='etat ko'; etat.textContent='Connexion impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
+  });
+  try{
+    var s=sessionStorage.getItem('unsa_s'); if(!s){ s=Math.random().toString(36).slice(2,12); sessionStorage.setItem('unsa_s',s); }
+    fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
+      chemin:location.pathname, referent:document.referrer||'', session:s
+    })}).catch(function(){});
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
