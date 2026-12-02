@@ -1,0 +1,99 @@
+/* ============================================================
+   Moteur de motion · UNSA Indigo
+   Aucune librairie. Transformations et opacité uniquement.
+   Tout est neutralisé si le visiteur demande moins d'animations.
+   ============================================================ */
+
+/* ---------- transition entre les pages ---------- */
+@view-transition { navigation: auto; }
+
+/* ---------- barre de progression de lecture ---------- */
+#progres{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,var(--bleu),var(--violet2) 60%,var(--magenta));
+  box-shadow:0 0 14px rgba(0,163,232,.55);pointer-events:none;will-change:transform}
+
+/* ---------- hero : zoom lent et parallaxe ---------- */
+.hero-bg{transform:translate3d(0,var(--par,0px),0) scale(var(--zoom,1.06));transform-origin:70% 40%;
+  transition:none;will-change:transform}
+.hero-in{transform:translate3d(0,var(--heroY,0px),0);opacity:var(--heroO,1);will-change:transform,opacity}
+.page-hero-bg{transform:translate3d(0,var(--par,0px),0) scale(1.08);will-change:transform}
+
+/* ---------- apparition au défilement ---------- */
+.mo{opacity:0;transform:translate3d(0,var(--moY,26px),0) scale(var(--moS,1));
+  transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
+.mo.vu{opacity:1;transform:none}
+.mo-g{--moY:0px;transform:translate3d(-28px,0,0)}
+.mo-d{--moY:0px;transform:translate3d(28px,0,0)}
+.mo-z{--moY:14px;--moS:.965}
+
+/* ---------- titres mot à mot ---------- */
+.mot{display:inline-block;opacity:0;transform:translate3d(0,.42em,0);
+  transition:opacity .62s cubic-bezier(.16,1,.3,1),transform .62s cubic-bezier(.16,1,.3,1)}
+.vu .mot{opacity:1;transform:none}
+/* un em garde son flux normal : il peut se couper en fin de ligne et son
+   degrade reste d'un seul tenant, donc on n'anime que son opacite */
+.mot-f{opacity:0;transition:opacity .72s cubic-bezier(.16,1,.3,1)}
+.vu .mot-f{opacity:1}
+
+/* ---------- filet des rubriques qui se trace ---------- */
+.kicker::before{width:0;transition:width .7s cubic-bezier(.16,1,.3,1) .1s}
+.kicker.vu::before{width:34px}
+.head .kicker::after{width:0;transition:width .7s cubic-bezier(.16,1,.3,1) .1s}
+.head .kicker.vu::after{width:34px}
+
+/* ---------- cartes : relief au survol, lueur qui suit le curseur ---------- */
+.card,.stat,.person-card,.toc-cta,.fiche-end{position:relative;overflow:hidden}
+.card::after,.stat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(260px 200px at var(--mx,50%) var(--my,0%),rgba(0,163,232,.16),transparent 70%)}
+.card:hover::after,.stat:hover::after{opacity:1}
+.card{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+.stat{transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s ease}
+.stat:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,10,46,.05),0 20px 40px -22px rgba(0,88,140,.45)}
+
+/* ---------- chiffres qui défilent ---------- */
+.stat b{font-variant-numeric:tabular-nums}
+
+/* ---------- lueur de la section sombre, pilotée par le défilement ---------- */
+.sec.dark .glow{transform:translate3d(0,var(--par,0px),0);will-change:transform}
+
+/* ---------- bulle de contact ---------- */
+#bulle{transform:translate3d(0,var(--bY,0px),0) scale(var(--bS,1));
+  transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .2s ease,opacity .3s ease}
+#bulle.repos{--bY:90px;opacity:0}
+#bulle:hover{--bY:-2px}
+@keyframes bulle-pop{0%{--bS:1}45%{--bS:1.07}100%{--bS:1}}
+
+/* ---------- liens du menu ---------- */
+.nav-links>a:not(.btn),.nav-drop>a{position:relative}
+.nav-links>a:not(.btn)::after,.nav-drop>a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+  border-radius:2px;background:linear-gradient(90deg,var(--bleu),var(--magenta));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.nav-links>a:not(.btn):hover::after,.nav-drop:hover>a::after,.nav-links>a.current::after,.nav-drop>a.current::after{transform:scaleX(1)}
+
+/* ---------- indice de défilement ---------- */
+.scroll-hint i{animation:hint 2.1s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:scaleY(1);opacity:.7}50%{transform:scaleY(.45);opacity:.25}}
+
+/* ---------- retour haut de page ---------- */
+#haut{position:fixed;left:18px;bottom:18px;z-index:80;width:46px;height:46px;border:0;border-radius:50%;cursor:pointer;
+  background:rgba(20,10,46,.72);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translate3d(0,14px,0);pointer-events:none;
+  transition:opacity .35s ease,transform .35s cubic-bezier(.16,1,.3,1),background .25s ease}
+#haut.on{opacity:1;transform:none;pointer-events:auto}
+#haut:hover{background:var(--bleu-txt)}
+#haut i{display:block;width:9px;height:9px;border-left:2px solid #fff;border-top:2px solid #fff;transform:rotate(45deg) translate(2px,2px)}
+@media(max-width:520px){#haut{left:12px;bottom:12px;width:42px;height:42px}}
+
+/* ---------- confort de lecture ---------- */
+@media (prefers-reduced-motion: reduce){
+  #progres{display:none}
+  .hero-bg,.hero-in,.page-hero-bg,.sec.dark .glow{transform:none!important;opacity:1!important}
+  .mo,.mot{opacity:1!important;transform:none!important;transition:none!important}
+  .kicker::before,.head .kicker::after{width:34px!important;transition:none}
+  .scroll-hint i{animation:none}
+  #bulle{transform:none!important;opacity:1!important}
+  #haut{transition:none}
+  .card::after,.stat::after{display:none}
+}
