@@ -54,6 +54,48 @@
   })();
 
   /* ============================================================
+     Appel à candidatures · fenêtre d'ouverture
+     Une fois par session, après le préchargeur sur l'accueil.
+     ============================================================ */
+  (function fenetre() {
+    var po = document.getElementById('pop');
+    if (!po) return;
+    var deja = false;
+    try { deja = sessionStorage.getItem('unsa_pop') === 'vu'; } catch (e) {}
+    if (deja) return;
+
+    var rendre = null;
+    function ouvrir() {
+      try { sessionStorage.setItem('unsa_pop', 'vu'); } catch (e) {}
+      rendre = document.activeElement;
+      po.classList.add('ouvert');
+      requestAnimationFrame(function () { po.classList.add('vu'); });
+      var b = po.querySelector('.boite');
+      if (b) b.focus();
+      document.addEventListener('keydown', surTouche);
+    }
+    function fermer() {
+      po.classList.remove('vu');
+      document.removeEventListener('keydown', surTouche);
+      setTimeout(function () { po.classList.remove('ouvert'); }, 420);
+      if (rendre && rendre.focus) rendre.focus();
+    }
+    function surTouche(e) { if (e.key === 'Escape') fermer(); }
+
+    po.querySelector('.fermer').addEventListener('click', fermer);
+    po.querySelector('.plus').addEventListener('click', fermer);
+    po.addEventListener('click', function (e) { if (e.target === po) fermer(); });
+    [].slice.call(po.querySelectorAll('a')).forEach(function (a) {
+      a.addEventListener('click', fermer);
+    });
+
+    // on laisse passer le préchargeur de l'accueil quand il est en train de jouer
+    var pl = document.getElementById('preload');
+    var attente = (pl && !pl.classList.contains('parti')) ? 2950 : 1000;
+    setTimeout(ouvrir, attente);
+  })();
+
+  /* ============================================================
      Titres · un masque par mot
      ============================================================ */
   function decouper(titre) {
