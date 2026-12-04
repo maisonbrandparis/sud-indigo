@@ -1,10 +1,16 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "(www\\.)?sud-indigo\\.com" }],
+      "destination": "https://unsa-indigo.com/",
+      "statusCode": 308
+    },
+    {
       "source": "/:chemin*",
       "has": [{ "type": "host", "value": "(www\\.)?sud-indigo\\.com" }],
       "destination": "https://unsa-indigo.com/:chemin*",
-      "permanent": true
+      "statusCode": 308
     }
   ]
 }
