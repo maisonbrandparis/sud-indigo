@@ -29,7 +29,10 @@ export default async function handler(req, res) {
       return res.status(200).json({ ok: true });
     }
     const jours = Math.min(365, Math.max(1, Number(body.jours) || 30));
-    const data = await rpc('sud_admin_data', { p_secret: process.env.SUD_SECRET, p_jours: jours });
+    const humain = body.humain !== false;
+    const data = await rpc('sud_admin_data', {
+      p_secret: process.env.SUD_SECRET, p_jours: jours, p_humain: humain
+    });
     res.status(200).json({ ok: true, data });
   } catch (e) {
     res.status(500).json({ ok: false, erreur: String(e.message || '').slice(0, 200) });
