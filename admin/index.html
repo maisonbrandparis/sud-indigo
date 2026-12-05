@@ -52,7 +52,8 @@ tr:last-child td{border-bottom:0}
   .dform input:focus,.dform select:focus{outline:0;border-color:var(--violet)}
   .dform .modes{display:flex;flex-wrap:wrap;gap:14px;padding-top:2px}
   .dform .modes span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink)}
-  .dform .modes input{width:17px;height:17px;accent-color:var(--violet)}
+  .dform .modes input[type=checkbox]{width:17px;height:17px;accent-color:var(--violet)}
+  .dform .modes label.ck{margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)}
   .dtotal{margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
   .dtotal b{font-size:19px}
@@ -60,18 +61,26 @@ tr:last-child td{border-bottom:0}
   .dalerte{margin-top:12px;padding:12px 15px;border-radius:12px;font-size:13.5px;line-height:1.55;
     background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#FFE9A8}
   .dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-  /* le bon, tel qu'il sera imprimé */
-  #bon{background:#fff;color:#111;border-radius:14px;padding:30px 32px;margin-top:18px;
-    font-family:Cambria,"Times New Roman",Georgia,serif;font-size:13.5px;line-height:1.95}
-  #bon h3{text-align:center;font-size:17px;letter-spacing:.06em;margin:0 0 2px;text-transform:uppercase}
-  #bon .ss{text-align:center;font-size:12px;font-style:italic;margin:0 0 22px;color:#444}
-  #bon .l{margin:0 0 3px}
-  #bon .v{border-bottom:1px solid #333;padding:0 7px;display:inline-block;min-width:95px;font-weight:700}
-  #bon .v.lg{min-width:230px}
-  #bon .pt{font-weight:700;margin:18px 0 4px}
-  #bon .tot{font-weight:700;margin-top:18px;border-top:1px solid #333;padding-top:12px;font-size:15px}
-  #bon .rm{margin-top:22px;font-size:11px;line-height:1.6;color:#333;border-top:1px solid #bbb;padding-top:12px}
-  #bon .rm i{display:block;margin-bottom:5px}
+  /* le bon, reproduction du document officiel */
+  #bon{background:#fff;color:#000;border-radius:14px;padding:34px 36px;margin-top:18px;
+    font-family:Cambria,"Times New Roman",Georgia,serif;font-size:13px;line-height:2.1}
+  #bon h3{text-align:center;font-size:16px;letter-spacing:.04em;margin:0;text-transform:uppercase;font-weight:700}
+  #bon .ss{text-align:center;font-size:12px;font-style:italic;margin:0 0 20px;font-weight:400}
+  #bon p{margin:0 0 2px}
+  #bon .v{border-bottom:1px solid #000;padding:0 6px;display:inline-block;min-width:78px;font-weight:700;line-height:1.3}
+  #bon .v.m{min-width:150px}
+  #bon .v.lg{min-width:250px}
+  #bon .v.nom{min-width:185px}
+  #bon .v.xl{min-width:430px}
+  #bon .fl{border-bottom:1px solid #000;display:inline-block;min-width:78px}
+  #bon .pt{font-weight:700;margin:16px 0 2px}
+  #bon .pt2{margin-left:14px}
+  #bon .tot{font-weight:700;margin-top:16px}
+  #bon .note{float:right;width:205px;border:1px solid #000;color:#000;padding:7px 10px;font-size:11px;
+    line-height:1.45;margin:0 0 10px 16px}
+  #bon .rm{clear:both;margin-top:26px;font-size:10.5px;line-height:1.55;border-top:1px solid #000;padding-top:10px}
+  #bon .rm p{margin:0 0 5px}
+  #bon .cons{font-size:12px;font-style:italic;margin-top:20px;line-height:1.5}
   @media(max-width:700px){ .dform{grid-template-columns:1fr} #bon{padding:22px 18px} }
   @media print{
     @page{margin:14mm}
@@ -175,30 +184,38 @@ tr:last-child td{border-bottom:0}
     <section id="v-delegation" class="hidden">
       <div class="panel">
         <h2>Bon de délégation</h2>
-        <p class="sub">Votre identité, votre lieu de travail et vos horaires sont déjà remplis. Le total d'heures se calcule tout seul. La partie Trajet n'est pas reprise, elle se remplit à la main sur le document officiel si vous en avez besoin.</p>
+        <p class="sub">Choisissez qui remplit le bon, le reste se saisit une fois puis revient tout seul la prochaine fois. Le total d'heures se calcule automatiquement. Le bon imprimé reprend le document officiel à l'identique, partie Trajet comprise, laissée vide pour être complétée à la main.</p>
         <div class="dform">
-          <div><label for="dnom">Nom</label><input id="dnom" value="AMEUR MESSAOUD"></div>
-          <div><label for="dprenom">Prénom</label><input id="dprenom" value="Lahouaria"></div>
-          <div><label for="dlieu">Lieu de travail</label><input id="dlieu" value="CNTO Puteaux"></div>
+          <div class="large"><label for="dqui">Qui remplit ce bon</label>
+            <select id="dqui">
+              <option value="">Choisir</option>
+              <option value="lah">Lahouaria AMEUR MESSAOUD</option>
+              <option value="sab">Sabrina GARZOUM</option>
+            </select>
+          </div>
+          <div><label for="dnom">Nom</label><input id="dnom" placeholder="En majuscules"></div>
+          <div><label for="dprenom">Prénom</label><input id="dprenom"></div>
+          <div><label for="dlieu">Lieu de travail</label><input id="dlieu"></div>
           <div><label for="dmandat">Mandat exercé</label>
             <select id="dmandat">
-              <option value="RSS" data-credit="4">RSS</option>
+              <option value="">Choisir</option>
               <option value="CSE" data-credit="26">CSE</option>
               <option value="RS au CSE" data-credit="20">RS au CSE</option>
               <option value="DS" data-credit="24">DS</option>
+              <option value="RSS" data-credit="4">RSS</option>
             </select>
           </div>
-          <div class="large"><label for="dmission">Lieu de la mission</label><input id="dmission" placeholder="Adresse ou site"></div>
+          <div class="large"><label for="dmission">Lieu de la mission</label><input id="dmission"></div>
           <div class="large"><label>Mode de déplacement</label>
             <div class="modes">
-              <span><input type="checkbox" id="m1"><label for="m1" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Train</label></span>
-              <span><input type="checkbox" id="m2"><label for="m2" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Avion</label></span>
-              <span><input type="checkbox" id="m3"><label for="m3" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Voiture de location</label></span>
-              <span><input type="checkbox" id="m4"><label for="m4" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Autres</label></span>
+              <span><input type="checkbox" id="m1"><label for="m1" class="ck">Train</label></span>
+              <span><input type="checkbox" id="m2"><label for="m2" class="ck">Avion</label></span>
+              <span><input type="checkbox" id="m3"><label for="m3" class="ck">Voiture de location</label></span>
+              <span><input type="checkbox" id="m4"><label for="m4" class="ck">Autres</label></span>
               <input id="mautre" placeholder="Préciser" style="width:auto;flex:1 1 160px">
             </div>
           </div>
-          <div class="large"><label for="dhoraires">Horaires de travail du jour de la mission</label><input id="dhoraires" value="9 h 15 - 16 h 15"></div>
+          <div class="large"><label for="dhoraires">Horaires de travail du jour de la mission</label><input id="dhoraires" placeholder="Par exemple 9 h 15 - 16 h 15"></div>
           <div><label for="ddate">Date de la délégation</label><input id="ddate" type="date"></div>
           <div><label for="dh1">Heure de début</label><input id="dh1" type="time"></div>
           <div><label for="dh2">Heure présumée de retour</label><input id="dh2" type="time"></div>
@@ -396,6 +413,7 @@ function rendre(d){
 (function delegation(){
   var $d = function(i){ return document.getElementById(i); };
   var champs = ['dnom','dprenom','dlieu','dmandat','dmission','mautre','dhoraires','ddate','dh1','dh2','dh3'];
+  var GENS = { lah: ['AMEUR MESSAOUD','Lahouaria'], sab: ['GARZOUM','Sabrina'] };
   var cases  = ['m1','m2','m3','m4'];
   var MODES  = { m1:'Train', m2:'Avion', m3:'Voiture de location', m4:'Autres' };
 
@@ -418,17 +436,21 @@ function rendre(d){
     return m;
   }
 
+  function cle(){ return 'unsa_bon_' + ($d('dqui').value || 'x'); }
   function sauver(){
     var o = {};
     champs.forEach(function(i){ o[i] = $d(i).value; });
     cases.forEach(function(i){ o[i] = $d(i).checked; });
-    try{ localStorage.setItem('unsa_bon', JSON.stringify(o)); }catch(e){}
+    try{
+      localStorage.setItem(cle(), JSON.stringify(o));
+      localStorage.setItem('unsa_bon_qui', $d('dqui').value);
+    }catch(e){}
   }
   function relire(){
     try{
-      var o = JSON.parse(localStorage.getItem('unsa_bon') || '{}');
-      champs.forEach(function(i){ if(o[i]) $d(i).value = o[i]; });
-      cases.forEach(function(i){ if(o[i]) $d(i).checked = true; });
+      var o = JSON.parse(localStorage.getItem(cle()) || '{}');
+      champs.forEach(function(i){ $d(i).value = o[i] || ''; });
+      cases.forEach(function(i){ $d(i).checked = !!o[i]; });
     }catch(e){}
   }
 
@@ -437,7 +459,8 @@ function rendre(d){
     var sel = $d('dmandat').options[$d('dmandat').selectedIndex];
     var credit = sel.getAttribute('data-credit');
     $d('dtot').textContent = m === null ? '—' : enHM(m);
-    $d('dcredit').textContent = 'Crédit mensuel du mandat ' + sel.value + ' · ' + credit + ' heures';
+    $d('dcredit').textContent = credit
+      ? 'Crédit mensuel du mandat ' + sel.value + ' · ' + credit + ' heures' : '';
 
     // rappel des 48 heures
     var al = $d('dalerte'), d = $d('ddate').value;
@@ -456,25 +479,48 @@ function rendre(d){
     var h1 = hParts($d('dh1').value), h2 = hParts($d('dh2').value), h3 = hParts($d('dh3').value);
     var v = function(x, cl){ return '<span class="v' + (cl ? ' ' + cl : '') + '">' + esc(x || '') + '</span>'; };
 
+    var coche = function(i){ return $d(i).checked ? '&#9746;' : '&#10065;'; };
+    var dp = function(v){ var p = (v||'').split('-'); return v ? [p[2],p[1],p[0]] : ['','','']; };
+    var da = dp($d('ddate').value);
+
     $d('bon').innerHTML =
-      '<h3>Bon de délégation</h3>' +
+      '<h3>Bon de delegation</h3>' +
       '<p class="ss">(Remplir un bon par absence)</p>' +
-      '<p class="l">NOM ' + v($d('dnom').value, 'lg') + '  Prénom ' + v($d('dprenom').value, 'lg') + '</p>' +
-      '<p class="l">Lieu de travail ' + v($d('dlieu').value, 'lg') + '</p>' +
-      '<p class="l">Mandat exercé ' + v($d('dmandat').value, 'lg') + '</p>' +
-      '<p class="l">Lieu de la mission ' + v($d('dmission').value, 'lg') + '</p>' +
-      '<p class="l">Mode de déplacement ' + v(modes.join(', '), 'lg') + '</p>' +
-      '<p class="l">Horaires de travail du jour de la mission ' + v($d('dhoraires').value, 'lg') + '</p>' +
-      '<p class="pt">&#9656; DÉLÉGATION <sup>1</sup>&nbsp;&nbsp;Date : ' + v(jolieDate($d('ddate').value), 'lg') + '</p>' +
-      '<p class="l">Heure début ' + v(h1[0]) + ' H ' + v(h1[1]) + ' MN&nbsp;&nbsp;&nbsp;' +
-        'Heure présumée de retour ' + v(h2[0]) + ' H ' + v(h2[1]) + ' MN</p>' +
-      '<p class="l">Heure de retour ' + v(h3[0]) + ' H ' + v(h3[1]) + ' MN</p>' +
-      '<p class="tot">&#9656; TOTAL HEURES DE DÉLÉGATION : ' + (m === null ? '—' : enHM(m)) + '</p>' +
-      '<div class="rm"><i>Ce bon doit être remis à votre responsable par mail, en mettant votre RRH en copie, ' +
-        '48 heures avant la prise d’effet de l’absence.</i>' +
-        '<i><sup>1</sup> Les heures de délégation sont effectuées en priorité sur les horaires de travail. ' +
-        'Rappel des crédits d’heures : CSE 26 heures, DS 24 heures, représentants RS au CSE 20 heures, RSS 4 heures. ' +
-        'Pour les cadres au forfait annuel en jours, une demi-journée équivaut à 4 heures de mandat.</i></div>';
+      '<div class="note">Indiquer &agrave; quel titre est effectu&eacute;e la mission :<br>' +
+        '- CSE&nbsp;&nbsp;&nbsp;- RS au CSE<br>- DS&nbsp;&nbsp;&nbsp;- RSS</div>' +
+      '<p>NOM ' + v($d('dnom').value, 'nom') + ' Pr&eacute;nom ' + v($d('dprenom').value, 'm') + '</p>' +
+      '<p>Lieu de travail ' + v($d('dlieu').value, 'm') + '</p>' +
+      '<p>Mandat exerc&eacute; ' + v($d('dmandat').value, 'm') + '</p>' +
+      '<p>Lieu de la mission ' + v($d('dmission').value, 'lg') + '</p>' +
+      '<p>Mode de d&eacute;placement ' + coche('m1') + ' Train&nbsp; ' + coche('m2') + ' Avion&nbsp; ' +
+        coche('m3') + ' Voiture de location&nbsp; ' + coche('m4') + ' Autres ' + v($d('mautre').value, 'm') + '</p>' +
+      '<p>Horaires de travail du jour de la mission ' + v($d('dhoraires').value, 'lg') + '</p>' +
+
+      '<p class="pt">&#10148; DELEGATION<sup>1</sup>&nbsp;&nbsp;Date : ' +
+        v(da[0]) + '/' + v(da[1]) + '/' + v(da[2]) + '</p>' +
+      '<p>Heure d&eacute;but ' + v(h1[0]) + ' H ' + v(h1[1]) + ' MN&nbsp;&nbsp;&nbsp;' +
+        'Heure pr&eacute;sum&eacute;e de retour ' + v(h2[0]) + ' H ' + v(h2[1]) + ' MN</p>' +
+      '<p>Heure de retour ' + v(h3[0]) + ' H ' + v(h3[1]) + ' MN</p>' +
+
+      '<p class="pt">&#10148; TRAJET<sup>2</sup></p>' +
+      '<p class="pt2">Temps d&eacute;placement Aller/Retour <span class="fl"></span> H <span class="fl"></span> MN</p>' +
+      '<p class="pt2">&#9642; Date Aller <span class="fl"></span>/<span class="fl"></span>/<span class="fl"></span></p>' +
+      '<p class="pt2">Heure d&eacute;part <span class="fl"></span> H <span class="fl"></span> MN&nbsp;&nbsp;&nbsp;' +
+        'Heure arriv&eacute;e <span class="fl"></span> H <span class="fl"></span> MN</p>' +
+      '<p class="pt2">&#9642; Date Retour : <span class="fl"></span>/<span class="fl"></span>/<span class="fl"></span></p>' +
+      '<p class="pt2">Heure d&eacute;part <span class="fl"></span> H <span class="fl"></span> MN&nbsp;&nbsp;&nbsp;' +
+        'Heure arriv&eacute;e <span class="fl"></span> H <span class="fl"></span> MN</p>' +
+
+      '<p class="tot">&#10148; TOTAL HEURES DE DELEGATION : ' + (m === null ? '' : enHM(m)) + '</p>' +
+
+      '<p class="cons">Ce bon doit &ecirc;tre remis &agrave; votre responsable par mail, en mettant votre RRH ' +
+        'en copie, 48 heures avant la prise d’effet de l’absence</p>' +
+      '<div class="rm">' +
+        '<p><sup>1</sup> Les heures de d&eacute;l&eacute;gation sont effectu&eacute;es en priorit&eacute; sur les horaires de travail. ' +
+        'Rappel des cr&eacute;dits d’heures : CSE 26 heures, DS 24 heures, repr&eacute;sentants RS au CSE 20 heures, ' +
+        'RSS 4 heures. Pour les cadres au forfait annuel en jours, une demi-journ&eacute;e &eacute;quivaut &agrave; 4 heures de mandat.</p>' +
+        '<p><sup>2</sup> Le temps de trajet pris pendant l’horaire normal de travail s’impute sur le cr&eacute;dit d’heures</p>' +
+      '</div>';
     sauver();
   }
 
@@ -490,6 +536,13 @@ function rendre(d){
       'Je reste à votre disposition.\n\nCordialement,\n' +
       $d('dprenom').value + ' ' + $d('dnom').value;
   }
+
+  $d('dqui').addEventListener('change', function(){
+    relire();                                   // ce que cette personne avait saisi la derniere fois
+    var g = GENS[$d('dqui').value];
+    if(g){ $d('dnom').value = g[0]; $d('dprenom').value = g[1]; }
+    rendre();
+  });
 
   champs.concat(cases).forEach(function(i){
     var e = $d(i);
@@ -516,9 +569,13 @@ function rendre(d){
   $d('draz').addEventListener('click', function(){
     ['dmission','mautre','ddate','dh1','dh2','dh3'].forEach(function(i){ $d(i).value = ''; });
     cases.forEach(function(i){ $d(i).checked = false; });
-    rendre();
+    rendre();                                   // le nom et le lieu de travail restent
   });
 
+  try{
+    var q = localStorage.getItem('unsa_bon_qui');
+    if(q) $d('dqui').value = q;
+  }catch(e){}
   relire();
   rendre();
 })();
