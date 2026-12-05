@@ -193,7 +193,6 @@ tr:last-child td{border-bottom:0}
               <option value="RSS" data-credit="4">RSS</option>
             </select>
           </div>
-          <div class="large"><label for="dmission">Lieu de la mission</label><input id="dmission"></div>
           <div class="large"><label>Mode de déplacement</label>
             <div class="modes">
               <span><input type="checkbox" id="m1"><label for="m1" class="ck">Train</label></span>
@@ -400,7 +399,7 @@ function rendre(d){
    ============================================================ */
 (function delegation(){
   var $d = function(i){ return document.getElementById(i); };
-  var champs = ['dnom','dprenom','dlieu','dmandat','dmission','mautre','dhoraires','ddate','dh1','dh2','dh3'];
+  var champs = ['dnom','dprenom','dlieu','dmandat','mautre','dhoraires','ddate','dh1','dh2','dh3'];
   var GENS = { lah: ['AMEUR MESSAOUD','Lahouaria'], sab: ['GARZOUM','Sabrina'] };
   var cases  = ['m1','m2','m3','m4'];
   var MODES  = { m1:'Train', m2:'Avion', m3:'Voiture de location', m4:'Autres' };
@@ -485,7 +484,6 @@ function rendre(d){
     pose(347, 160.0, $d('dprenom').value);
     pose(127, 185.2, $d('dlieu').value);
     pose(129, 210.3, $d('dmandat').value);
-    pose(140, 239.2, $d('dmission').value);
     pose(437, 274.9, $d('mautre').value);
     pose(241, 299.8, $d('dhoraires').value);
     croix('m1', 174.1); croix('m2', 223.8); croix('m3', 280.4); croix('m4', 393.8);
@@ -509,7 +507,6 @@ function rendre(d){
     return 'Bonjour,\n\n' +
       'Vous trouverez ci-joint mon bon de délégation pour le ' + (jolieDate($d('ddate').value) || '[date]') + '.\n\n' +
       'Mandat · ' + $d('dmandat').value + '\n' +
-      'Lieu de la mission · ' + ($d('dmission').value || '[lieu]') + '\n' +
       'Heure de début · ' + ($d('dh1').value || '[heure]') + '\n' +
       'Heure présumée de retour · ' + ($d('dh2').value || '[heure]') + '\n' +
       'Total d’heures de délégation · ' + (m === null ? '[total]' : enHM(m)) + '\n\n' +
@@ -547,7 +544,7 @@ function rendre(d){
   });
 
   $d('draz').addEventListener('click', function(){
-    ['dmission','mautre','ddate','dh1','dh2','dh3'].forEach(function(i){ $d(i).value = ''; });
+    ['mautre','ddate','dh1','dh2','dh3'].forEach(function(i){ $d(i).value = ''; });
     cases.forEach(function(i){ $d(i).checked = false; });
     rendre();                                   // le nom et le lieu de travail restent
   });
