@@ -44,7 +44,44 @@ tr:last-child td{border-bottom:0}
 .tag.anon{background:rgba(139,92,246,.16);color:#C4B5FD}
 .bars{display:flex;align-items:flex-end;gap:5px;height:160px;margin-top:10px}
 .bars div{flex:1;background:linear-gradient(180deg,var(--violet),rgba(224,33,155,.65));border-radius:5px 5px 0 0;min-height:2px;position:relative}
-.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:11px;padding:4px 7px;border-radius:6px;white-space:nowrap;margin-bottom:6px}
+.bars div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:11px;padding:4px 7px;border-radius:6px;white-space:nowrap;margin-bottom:6px}  /* Bon de délégation */
+  .dform{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+  .dform .large{grid-column:1 / -1}
+  .dform label{display:block;font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .dform input,.dform select{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px}
+  .dform input:focus,.dform select:focus{outline:0;border-color:var(--violet)}
+  .dform .modes{display:flex;flex-wrap:wrap;gap:14px;padding-top:2px}
+  .dform .modes span{display:flex;align-items:center;gap:7px;font-size:14px;color:var(--ink)}
+  .dform .modes input{width:17px;height:17px;accent-color:var(--violet)}
+  .dtotal{margin-top:16px;padding:13px 16px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .dtotal b{font-size:19px}
+  .dtotal .cr{color:var(--muted);font-size:12.5px}
+  .dalerte{margin-top:12px;padding:12px 15px;border-radius:12px;font-size:13.5px;line-height:1.55;
+    background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.4);color:#FFE9A8}
+  .dactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  /* le bon, tel qu'il sera imprimé */
+  #bon{background:#fff;color:#111;border-radius:14px;padding:30px 32px;margin-top:18px;
+    font-family:Cambria,"Times New Roman",Georgia,serif;font-size:13.5px;line-height:1.95}
+  #bon h3{text-align:center;font-size:17px;letter-spacing:.06em;margin:0 0 2px;text-transform:uppercase}
+  #bon .ss{text-align:center;font-size:12px;font-style:italic;margin:0 0 22px;color:#444}
+  #bon .l{margin:0 0 3px}
+  #bon .v{border-bottom:1px solid #333;padding:0 7px;display:inline-block;min-width:95px;font-weight:700}
+  #bon .v.lg{min-width:230px}
+  #bon .pt{font-weight:700;margin:18px 0 4px}
+  #bon .tot{font-weight:700;margin-top:18px;border-top:1px solid #333;padding-top:12px;font-size:15px}
+  #bon .rm{margin-top:22px;font-size:11px;line-height:1.6;color:#333;border-top:1px solid #bbb;padding-top:12px}
+  #bon .rm i{display:block;margin-bottom:5px}
+  @media(max-width:700px){ .dform{grid-template-columns:1fr} #bon{padding:22px 18px} }
+  @media print{
+    @page{margin:14mm}
+    html,body{background:#fff !important}
+    body *{visibility:hidden}
+    #bon,#bon *{visibility:visible}
+    #bon{position:absolute;left:0;top:0;width:100%;margin:0;border-radius:0;padding:0;
+      font-size:12.5px;background:#fff;color:#000;box-shadow:none}
+  }
+
 .legend{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:6px}
 .msg{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--card2)}
 .msg .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
@@ -98,6 +135,7 @@ tr:last-child td{border-bottom:0}
       <button class="tab" data-v="parcours">Parcours</button>
       <button class="tab" data-v="candidatures">Candidatures <span id="badge-c"></span></button>
       <button class="tab" data-v="messages">Messages <span id="badge"></span></button>
+      <button class="tab" data-v="delegation">Bon de délégation</button>
     </div>
 
     <section id="v-vue">
@@ -132,6 +170,53 @@ tr:last-child td{border-bottom:0}
         <p class="sub">Chaque ligne compte les personnes, pas les clics. La fenêtre d'ouverture apparaît une fois par session, le formulaire est en bas de l'accueil.</p>
         <div id="parcours"></div>
       </div>
+    </section>
+
+    <section id="v-delegation" class="hidden">
+      <div class="panel">
+        <h2>Bon de délégation</h2>
+        <p class="sub">Votre identité, votre lieu de travail et vos horaires sont déjà remplis. Le total d'heures se calcule tout seul. La partie Trajet n'est pas reprise, elle se remplit à la main sur le document officiel si vous en avez besoin.</p>
+        <div class="dform">
+          <div><label for="dnom">Nom</label><input id="dnom" value="AMEUR MESSAOUD"></div>
+          <div><label for="dprenom">Prénom</label><input id="dprenom" value="Lahouaria"></div>
+          <div><label for="dlieu">Lieu de travail</label><input id="dlieu" value="CNTO Puteaux"></div>
+          <div><label for="dmandat">Mandat exercé</label>
+            <select id="dmandat">
+              <option value="RSS" data-credit="4">RSS</option>
+              <option value="CSE" data-credit="26">CSE</option>
+              <option value="RS au CSE" data-credit="20">RS au CSE</option>
+              <option value="DS" data-credit="24">DS</option>
+            </select>
+          </div>
+          <div class="large"><label for="dmission">Lieu de la mission</label><input id="dmission" placeholder="Adresse ou site"></div>
+          <div class="large"><label>Mode de déplacement</label>
+            <div class="modes">
+              <span><input type="checkbox" id="m1"><label for="m1" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Train</label></span>
+              <span><input type="checkbox" id="m2"><label for="m2" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Avion</label></span>
+              <span><input type="checkbox" id="m3"><label for="m3" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Voiture de location</label></span>
+              <span><input type="checkbox" id="m4"><label for="m4" style="margin:0;text-transform:none;letter-spacing:0;font-weight:500;font-size:14px;color:var(--ink)">Autres</label></span>
+              <input id="mautre" placeholder="Préciser" style="width:auto;flex:1 1 160px">
+            </div>
+          </div>
+          <div class="large"><label for="dhoraires">Horaires de travail du jour de la mission</label><input id="dhoraires" value="9 h 15 - 16 h 15"></div>
+          <div><label for="ddate">Date de la délégation</label><input id="ddate" type="date"></div>
+          <div><label for="dh1">Heure de début</label><input id="dh1" type="time"></div>
+          <div><label for="dh2">Heure présumée de retour</label><input id="dh2" type="time"></div>
+          <div><label for="dh3">Heure de retour réelle</label><input id="dh3" type="time"></div>
+        </div>
+        <div class="dtotal">
+          <span>Total heures de délégation · <b id="dtot">—</b></span>
+          <span class="cr" id="dcredit"></span>
+        </div>
+        <div class="dalerte hidden" id="dalerte"></div>
+        <div class="dactions">
+          <button class="btn" id="dprint">Imprimer ou enregistrer en PDF</button>
+          <button class="btn ghost" id="dmail">Copier le mail d'envoi</button>
+          <button class="btn ghost" id="draz">Vider</button>
+        </div>
+      </div>
+
+      <div id="bon"></div>
     </section>
 
     <section id="v-candidatures" class="hidden">
@@ -305,6 +390,139 @@ function rendre(d){
   }).join('') : '<p style="color:#A79FBB;font-size:13.5px">Aucun message reçu pour le moment.</p>';
 }
 
+/* ============================================================
+   Bon de délégation
+   ============================================================ */
+(function delegation(){
+  var $d = function(i){ return document.getElementById(i); };
+  var champs = ['dnom','dprenom','dlieu','dmandat','dmission','mautre','dhoraires','ddate','dh1','dh2','dh3'];
+  var cases  = ['m1','m2','m3','m4'];
+  var MODES  = { m1:'Train', m2:'Avion', m3:'Voiture de location', m4:'Autres' };
+
+  function minutes(v){ if(!v) return null; var p = v.split(':'); return (+p[0])*60 + (+p[1]); }
+  function enHM(m){ return Math.floor(m/60) + ' h ' + String(m%60).padStart(2,'0'); }
+  function jolieDate(v){
+    if(!v) return '';
+    var p = v.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+  function hParts(v){ return v ? v.split(':') : ['','']; }
+
+  function total(){
+    var d = minutes($d('dh1').value);
+    var r = minutes($d('dh3').value);
+    if(r === null) r = minutes($d('dh2').value);   // à défaut, l'heure présumée
+    if(d === null || r === null) return null;
+    var m = r - d;
+    if(m < 0) m += 24*60;                          // mission à cheval sur minuit
+    return m;
+  }
+
+  function sauver(){
+    var o = {};
+    champs.forEach(function(i){ o[i] = $d(i).value; });
+    cases.forEach(function(i){ o[i] = $d(i).checked; });
+    try{ localStorage.setItem('unsa_bon', JSON.stringify(o)); }catch(e){}
+  }
+  function relire(){
+    try{
+      var o = JSON.parse(localStorage.getItem('unsa_bon') || '{}');
+      champs.forEach(function(i){ if(o[i]) $d(i).value = o[i]; });
+      cases.forEach(function(i){ if(o[i]) $d(i).checked = true; });
+    }catch(e){}
+  }
+
+  function rendre(){
+    var m = total();
+    var sel = $d('dmandat').options[$d('dmandat').selectedIndex];
+    var credit = sel.getAttribute('data-credit');
+    $d('dtot').textContent = m === null ? '—' : enHM(m);
+    $d('dcredit').textContent = 'Crédit mensuel du mandat ' + sel.value + ' · ' + credit + ' heures';
+
+    // rappel des 48 heures
+    var al = $d('dalerte'), d = $d('ddate').value;
+    if(d){
+      var ecart = (new Date(d + 'T' + ($d('dh1').value || '00:00')) - new Date()) / 3600000;
+      if(ecart < 48 && ecart > -24){
+        al.textContent = 'Le bon doit être remis 48 heures avant la prise d’effet. Il reste ' +
+          Math.max(0, Math.round(ecart)) + ' heures avant cette délégation.';
+        al.classList.remove('hidden');
+      } else { al.classList.add('hidden'); }
+    } else { al.classList.add('hidden'); }
+
+    var modes = cases.filter(function(i){ return $d(i).checked; })
+                     .map(function(i){ return i === 'm4' && $d('mautre').value
+                        ? 'Autres · ' + $d('mautre').value : MODES[i]; });
+    var h1 = hParts($d('dh1').value), h2 = hParts($d('dh2').value), h3 = hParts($d('dh3').value);
+    var v = function(x, cl){ return '<span class="v' + (cl ? ' ' + cl : '') + '">' + esc(x || '') + '</span>'; };
+
+    $d('bon').innerHTML =
+      '<h3>Bon de délégation</h3>' +
+      '<p class="ss">(Remplir un bon par absence)</p>' +
+      '<p class="l">NOM ' + v($d('dnom').value, 'lg') + '  Prénom ' + v($d('dprenom').value, 'lg') + '</p>' +
+      '<p class="l">Lieu de travail ' + v($d('dlieu').value, 'lg') + '</p>' +
+      '<p class="l">Mandat exercé ' + v($d('dmandat').value, 'lg') + '</p>' +
+      '<p class="l">Lieu de la mission ' + v($d('dmission').value, 'lg') + '</p>' +
+      '<p class="l">Mode de déplacement ' + v(modes.join(', '), 'lg') + '</p>' +
+      '<p class="l">Horaires de travail du jour de la mission ' + v($d('dhoraires').value, 'lg') + '</p>' +
+      '<p class="pt">&#9656; DÉLÉGATION <sup>1</sup>&nbsp;&nbsp;Date : ' + v(jolieDate($d('ddate').value), 'lg') + '</p>' +
+      '<p class="l">Heure début ' + v(h1[0]) + ' H ' + v(h1[1]) + ' MN&nbsp;&nbsp;&nbsp;' +
+        'Heure présumée de retour ' + v(h2[0]) + ' H ' + v(h2[1]) + ' MN</p>' +
+      '<p class="l">Heure de retour ' + v(h3[0]) + ' H ' + v(h3[1]) + ' MN</p>' +
+      '<p class="tot">&#9656; TOTAL HEURES DE DÉLÉGATION : ' + (m === null ? '—' : enHM(m)) + '</p>' +
+      '<div class="rm"><i>Ce bon doit être remis à votre responsable par mail, en mettant votre RRH en copie, ' +
+        '48 heures avant la prise d’effet de l’absence.</i>' +
+        '<i><sup>1</sup> Les heures de délégation sont effectuées en priorité sur les horaires de travail. ' +
+        'Rappel des crédits d’heures : CSE 26 heures, DS 24 heures, représentants RS au CSE 20 heures, RSS 4 heures. ' +
+        'Pour les cadres au forfait annuel en jours, une demi-journée équivaut à 4 heures de mandat.</i></div>';
+    sauver();
+  }
+
+  function texteMail(){
+    var m = total();
+    return 'Bonjour,\n\n' +
+      'Vous trouverez ci-joint mon bon de délégation pour le ' + (jolieDate($d('ddate').value) || '[date]') + '.\n\n' +
+      'Mandat · ' + $d('dmandat').value + '\n' +
+      'Lieu de la mission · ' + ($d('dmission').value || '[lieu]') + '\n' +
+      'Heure de début · ' + ($d('dh1').value || '[heure]') + '\n' +
+      'Heure présumée de retour · ' + ($d('dh2').value || '[heure]') + '\n' +
+      'Total d’heures de délégation · ' + (m === null ? '[total]' : enHM(m)) + '\n\n' +
+      'Je reste à votre disposition.\n\nCordialement,\n' +
+      $d('dprenom').value + ' ' + $d('dnom').value;
+  }
+
+  champs.concat(cases).forEach(function(i){
+    var e = $d(i);
+    e.addEventListener('input', rendre);
+    e.addEventListener('change', rendre);
+  });
+
+  $d('dprint').addEventListener('click', function(){ rendre(); window.print(); });
+
+  $d('dmail').addEventListener('click', function(){
+    var b = this, t = texteMail(), av = b.textContent;
+    var fini = function(){ b.textContent = 'Mail copié'; setTimeout(function(){ b.textContent = av; }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(fini).catch(function(){ alert(t); });
+    } else {
+      var z = document.createElement('textarea');
+      z.value = t; z.style.position = 'fixed'; z.style.opacity = '0';
+      document.body.appendChild(z); z.select();
+      try{ document.execCommand('copy'); fini(); }catch(e){ alert(t); }
+      document.body.removeChild(z);
+    }
+  });
+
+  $d('draz').addEventListener('click', function(){
+    ['dmission','mautre','ddate','dh1','dh2','dh3'].forEach(function(i){ $d(i).value = ''; });
+    cases.forEach(function(i){ $d(i).checked = false; });
+    rendre();
+  });
+
+  relire();
+  rendre();
+})();
+
 async function statut(id, s){ await api({ action:'statut', id:id, statut:s }); charger(); }
 window.statut = statut;
 
@@ -320,7 +538,7 @@ document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
     document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
     t.classList.add('on');
-    ['vue','visites','parcours','candidatures','messages'].forEach(function(v){
+    ['vue','visites','parcours','candidatures','messages','delegation'].forEach(function(v){
       document.getElementById('v-' + v).classList.toggle('hidden', v !== t.dataset.v);
     });
   });
