@@ -141,6 +141,22 @@ h1 .mark{font-style:italic}
 @media (max-height:840px){.hero-logo{height:88px;margin-top:14px}h1{font-size:clamp(32px,3.9vw,52px)}.lead{margin-top:14px}.hero-in{padding-top:76px;padding-bottom:62px}.hero-cta{margin-top:22px}.hero-facts{margin-top:18px}}
 .chip{padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);font-size:13.5px;color:rgba(255,255,255,.78);font-weight:500;backdrop-filter:blur(8px)}
 .chip b{color:#fff;font-weight:700}
+.chip.urgent{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.17);color:#fff}
+.rappel{background:linear-gradient(118deg,var(--bleu) 0%,#3C2FA8 54%,#8E1D86 100%);color:#fff;
+  padding:clamp(22px,3.4vw,30px) 0}
+.rappel .wrap{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,34px);flex-wrap:wrap}
+.rappel p{margin:0;font-size:clamp(15px,1.55vw,17.5px);line-height:1.55;max-width:60ch;
+  color:rgba(255,255,255,.88)}
+.rappel p b{color:#fff;font-weight:800}
+.rappel-cta{display:flex;gap:11px;flex-wrap:wrap;flex:0 0 auto}
+.rappel .btn-primary{background:#fff;color:var(--bleu-txt);border:0}
+.rappel .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.62);color:#fff}
+.rappel .btn-ghost:hover{background:rgba(255,255,255,.14)}
+@media(max-width:760px){
+  .rappel .wrap{display:block}
+  .rappel p{margin-bottom:15px}
+  .rappel-cta .btn{flex:1 1 auto;justify-content:center}
+}
 .scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:rgba(255,255,255,.62);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
 .scroll-hint i{display:block;width:1px;height:26px;background:linear-gradient(to bottom,rgba(255,255,255,.7),transparent)}
 
@@ -282,7 +298,7 @@ footer .logo-f{height:74px;margin-bottom:18px}
   .hero-cta{margin-top:14px;gap:10px}
   .hero-facts{margin-top:12px}
   .hero-facts{gap:8px}
-  .hero-facts .chip:nth-child(1),.hero-facts .chip:nth-child(2){display:none}
+  .hero-facts .chip:nth-child(3),.hero-facts .chip:nth-child(4){display:none}
   .chip{font-size:12.5px;padding:8px 13px}
   .scroll-hint{display:none}
   .contact-row{font-size:14.5px}
@@ -543,17 +559,27 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
     <h1>Un syndicat qui lit, qui chiffre, et qui <em class="mark">rend des comptes.</em></h1>
     <p class="lead">La section syndicale UNSA des salariées et salariés de l'UES Indigo · Indigo Park, Streeteo, Moovia. Agents de terrain, téléopératrices et téléopérateurs, chefs d'équipe, agents de maîtrise, fonctions support.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="contact/">Nous contacter →</a>
+      <a class="btn btn-primary" href="#formulaire">Me porter candidat →</a>
       <a class="btn btn-ghost" href="droits/">Connaître vos droits</a>
     </div>
     <div class="hero-facts">
-      <span class="chip"><b>1 seul CSE</b> au lieu de trois</span>
-      <span class="chip"><b>26 sièges</b> au futur comité</span>
+      <span class="chip urgent"><b>Listes jusqu'au 5 janvier</b></span>
       <span class="chip">Scrutin le <b>12 janvier 2027</b></span>
+      <span class="chip"><b>26 sièges</b> au futur comité</span>
       <span class="chip">Réponse sous <b>48 heures</b></span>
     </div>
   </div>
   <a class="scroll-hint" href="#syndicat">Faites défiler<i></i></a>
+</section>
+
+<section class="rappel">
+  <div class="wrap">
+    <p><b>Il manque des noms sur la liste UNSA.</b> Un an d'ancienneté suffit, la loi vous protège dès le dépôt, et rien n'est engagé avant. Il reste <b id="jrestants">31 jours</b>.</p>
+    <div class="rappel-cta">
+      <a class="btn btn-primary" href="#formulaire">Me porter candidat →</a>
+      <a class="btn btn-ghost" href="tel:+33614912105">06 14 91 21 05</a>
+    </div>
+  </div>
 </section>
 
 <div class="band">
@@ -960,6 +986,17 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
       } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
     }catch(err){ etat.className='etat ko'; etat.textContent='Connexion impossible. Écrivez à lahouaria.ameurmessaoud-unsa@group-indigo.com'; env.disabled=false; env.textContent='Envoyer'; }
   });
+  // compte a rebours jusqu'au depot des listes, pour que le texte ne vieillisse pas
+  (function(){
+    var e=document.getElementById('jrestants');
+    if(!e) return;
+    var fin=new Date(2027,0,5,23,59,59);
+    var j=Math.ceil((fin-new Date())/86400000);
+    if(j>1) e.textContent=j+' jours';
+    else if(j===1) e.textContent='un jour';
+    else { e.textContent='quelques heures'; }
+  })();
+
   var fc=document.getElementById('fcand');
   if(fc){
     fc.addEventListener('submit',async function(e){
@@ -986,6 +1023,7 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
           chemin:location.pathname
         })});
         var d=await r.json();
+        if(window.unsaEv) window.unsaEv(d.ok ? 'form_envoye' : 'form_echec');
         if(d.ok){
           fc.outerHTML='<div class="fini"><b>Candidature bien reçue.</b><p>Nous vous rappelons sous 48 heures pour vous expliquer la suite. Rien n\'est engagé tant que la liste n\'est pas déposée, et vous pouvez vous retirer d\'un mot avant le dépôt.</p></div>';
         } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Appelez le 06 14 91 21 05.'; env.disabled=false; env.textContent='Envoyer ma candidature'; }

@@ -95,6 +95,7 @@ tr:last-child td{border-bottom:0}
     <div class="tabs">
       <button class="tab on" data-v="vue">Vue d'ensemble</button>
       <button class="tab" data-v="visites">Visites</button>
+      <button class="tab" data-v="parcours">Parcours</button>
       <button class="tab" data-v="candidatures">Candidatures <span id="badge-c"></span></button>
       <button class="tab" data-v="messages">Messages <span id="badge"></span></button>
     </div>
@@ -122,6 +123,14 @@ tr:last-child td{border-bottom:0}
         <h2>60 dernières visites</h2>
         <p class="sub">L'adresse IP est enregistrée tronquée, le dernier bloc est remplacé par 0. Le visiteur est identifié par une empreinte technique qui change chaque mois, sans cookie.</p>
         <div id="dernieres"></div>
+      </div>
+    </section>
+
+    <section id="v-parcours" class="hidden">
+      <div class="panel">
+        <h2>Ce que font les visiteurs</h2>
+        <p class="sub">Chaque ligne compte les personnes, pas les clics. La fenêtre d'ouverture apparaît une fois par session, le formulaire est en bas de l'accueil.</p>
+        <div id="parcours"></div>
       </div>
     </section>
 
@@ -222,6 +231,36 @@ function rendre(d){
     ['Type', 'nouveau', function(l){ return l.nouveau ? '<span class="tag new">nouveau</span>' : '<span class="tag ok">connu</span>'; }]
   ]);
 
+  var NOMS = {
+    pop_vu:        ['Fenêtre affichée',            'La fenêtre d\u2019appel s\u2019est ouverte'],
+    pop_cta:       ['… bouton candidature cliqué', 'Est parti vers le formulaire'],
+    pop_appel:     ['… numéro appelé',             'A tapé sur le numéro de téléphone'],
+    pop_plus_tard: ['… « Plus tard »',             'A repoussé sans fermer sèchement'],
+    pop_ferme:     ['… fermée',                    'Croix, Échap ou clic à côté'],
+    bandeau_cta:   ['Bandeau du haut cliqué',      'Le bandeau permanent a fonctionné'],
+    form_vu:       ['Formulaire atteint',          'A fait défiler jusqu\u2019au formulaire'],
+    form_envoye:   ['Candidature envoyée',         'Formulaire rempli et validé'],
+    form_echec:    ['Envoi refusé',                'Champ manquant ou erreur serveur'],
+    bulle_ouverte: ['Bulle de questions ouverte',  'A ouvert « Une question ? »']
+  };
+  var ORDRE = ['pop_vu','pop_cta','pop_appel','pop_plus_tard','pop_ferme','bandeau_cta',
+               'form_vu','form_envoye','form_echec','bulle_ouverte'];
+  var evs = {};
+  (d.evenements || []).forEach(function(e){ evs[e.type] = e; });
+  var vus = (evs.pop_vu && evs.pop_vu.personnes) || 0;
+  $('#parcours').innerHTML = (d.evenements && d.evenements.length)
+    ? '<table class="tbl"><thead><tr><th>Action</th><th>Personnes</th><th>Part</th></tr></thead><tbody>' +
+      ORDRE.filter(function(t){ return evs[t]; }).map(function(t){
+        var e = evs[t], n = e.personnes;
+        var part = (t.indexOf('pop_') === 0 && t !== 'pop_vu' && vus)
+          ? Math.round(n * 100 / vus) + ' % de ceux qui l\u2019ont vue' : '';
+        var nom = NOMS[t] || [t, ''];
+        return '<tr><td><b>' + esc(nom[0]) + '</b><br><span style="color:#A79FBB;font-size:12px">' +
+               esc(nom[1]) + '</span></td><td>' + n + '</td><td style="color:#A79FBB;font-size:12.5px">' +
+               esc(part) + '</td></tr>';
+      }).join('') + '</tbody></table>'
+    : '<p style="color:#A79FBB;font-size:13.5px">Aucune donnée pour le moment. Les compteurs démarrent au prochain déploiement.</p>';
+
   var COL = { employes:'Employés', agents:'Agents de maîtrise', cadres:'Cadres' };
   var c = d.candidatures || [];
   $('#badge-c').innerHTML = d.candidatures_nouvelles ? '<span class="tag new">' + d.candidatures_nouvelles + '</span>' : '';
@@ -281,7 +320,7 @@ document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click', function(){
     document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
     t.classList.add('on');
-    ['vue','visites','candidatures','messages'].forEach(function(v){
+    ['vue','visites','parcours','candidatures','messages'].forEach(function(v){
       document.getElementById('v-' + v).classList.toggle('hidden', v !== t.dataset.v);
     });
   });

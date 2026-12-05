@@ -3,6 +3,22 @@
    Une seule boucle d'animation. Tout passe par le compositeur.
    ============================================================ */
 (function () {
+  /* ============================================================
+     Mesure · un appel court, sans blocage, sans cookie
+     ============================================================ */
+  function ev(type) {
+    try {
+      var d = JSON.stringify({ type: type, chemin: location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/ev', new Blob([d], { type: 'application/json' }));
+      } else {
+        fetch('/api/ev', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: d, keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  window.unsaEv = ev;
+
   'use strict';
 
   var doux = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,6 +63,10 @@
     mesurer();
     window.addEventListener('resize', mesurer, { passive: true });
     window.addEventListener('load', mesurer);
+
+    [].slice.call(ap.querySelectorAll('a')).forEach(function (a) {
+      a.addEventListener('click', function () { ev('bandeau_cta'); });
+    });
   })();
 
   /* ============================================================
@@ -62,6 +82,20 @@
     new IntersectionObserver(function (es) {
       bulle.classList.toggle('cache', es[0].isIntersecting);
     }, { rootMargin: '-45% 0px -10% 0px' }).observe(form);
+
+    // une seule fois : la personne a atteint le formulaire
+    var vu = false;
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !vu) { vu = true; ev('form_vu'); }
+    }, { threshold: 0.25 }).observe(form);
+  })();
+
+  // Bulle de questions : on compte les ouvertures. Les envois se comptent
+  // dans la table des messages, inutile de les mesurer deux fois.
+  (function mesureBulle() {
+    var b = document.getElementById('bulle');
+    if (!b) return;
+    b.addEventListener('click', function () { ev('bulle_ouverte'); });
   })();
 
   (function fenetre() {
@@ -84,6 +118,7 @@
       var b = po.querySelector('.boite');
       if (b) b.focus();
       document.addEventListener('keydown', surTouche);
+      ev('pop_vu');
     }
     function fermer() {
       po.classList.remove('vu');
@@ -93,11 +128,14 @@
     }
     function surTouche(e) { if (e.key === 'Escape') fermer(); }
 
-    po.querySelector('.fermer').addEventListener('click', fermer);
-    po.querySelector('.plus').addEventListener('click', fermer);
-    po.addEventListener('click', function (e) { if (e.target === po) fermer(); });
+    po.querySelector('.fermer').addEventListener('click', function () { ev('pop_ferme'); fermer(); });
+    po.querySelector('.plus').addEventListener('click', function () { ev('pop_plus_tard'); fermer(); });
+    po.addEventListener('click', function (e) { if (e.target === po) { ev('pop_ferme'); fermer(); } });
     [].slice.call(po.querySelectorAll('a')).forEach(function (a) {
-      a.addEventListener('click', fermer);
+      a.addEventListener('click', function () {
+        ev(a.getAttribute('href').indexOf('tel:') === 0 ? 'pop_appel' : 'pop_cta');
+        fermer();
+      });
     });
 
     // on laisse passer le préchargeur de l'accueil quand il est en train de jouer
