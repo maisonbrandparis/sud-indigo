@@ -390,3 +390,5 @@ body.appel-on #progres{top:var(--appelH)}
 .releve li::before{content:"";position:absolute;left:3px;top:8px;width:10px;height:10px;border-radius:50%;
   background:linear-gradient(120deg,#5BC8FF,#E85FD0)}
 .releve .fin{margin-top:26px;font-size:14px;color:rgba(239,244,255,.62);max-width:62ch}
+.releve .moi{color:#fff;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;
+  border-left:3px solid rgba(255,255,255,.45);padding-left:18px;margin-bottom:22px}
