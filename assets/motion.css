@@ -400,3 +400,30 @@ body.appel-on #progres{top:var(--appelH)}
 .releve .fin{margin-top:26px;font-size:15px;color:#E6DEFF;max-width:62ch}
 .releve .moi{color:#fff;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;
   border-left:3px solid rgba(255,255,255,.45);padding-left:18px;margin-bottom:22px}
+
+/* 17 · appel au vote */
+.urne{background:linear-gradient(140deg,#071A2E 0%,#0B3A63 46%,#00A3E8 128%);color:#fff;
+  padding:clamp(52px,6.6vw,92px) 0;position:relative}
+.urne .kicker{color:rgba(255,255,255,.75)}
+.urne .wrap h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.06;
+  letter-spacing:-.015em;margin:12px 0 22px;max-width:20ch;color:#fff}
+.urne .wrap h2 em{color:#5BD2FF;font-style:italic}
+.urne .wrap p{color:#EAF4FF;font-size:clamp(15.5px,1.55vw,17.5px);line-height:1.68;max-width:62ch;margin:0 0 15px}
+.urne .wrap p b{color:#fff;font-weight:700}
+.urne .wrap .gros{font-size:clamp(17px,1.9vw,21px);line-height:1.56;color:#fff;margin-bottom:0}
+.urne-chiffres{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 32px}
+.urne-chiffres div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:16px;padding:18px 16px}
+.urne-chiffres b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,46px);
+  line-height:1;color:#5BD2FF;letter-spacing:-.02em}
+.urne-chiffres span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:rgba(234,244,255,.82)}
+.urne .wrap .urne-fin{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.26);
+  font-size:clamp(18px,2.1vw,24px);line-height:1.45;color:#fff}
+.urne .wrap .urne-src{margin-top:22px;font-size:12.5px;line-height:1.5;color:rgba(234,244,255,.6);max-width:70ch}
+@media(max-width:860px){
+  .urne-chiffres{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:420px){
+  .urne-chiffres{grid-template-columns:1fr 1fr;gap:10px}
+  .urne-chiffres div{padding:14px 13px}
+}
