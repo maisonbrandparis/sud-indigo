@@ -378,17 +378,17 @@ body.appel-on #progres{top:var(--appelH)}
 
 .releve{background:linear-gradient(126deg,#140A24 0%,#2A1358 52%,#5B1B6E 100%);color:#fff;
   padding:clamp(46px,6vw,84px) 0}
-.releve .kicker{color:rgba(255,255,255,.6)}
+.releve .kicker{color:rgba(255,255,255,.78)}
 .releve h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.7vw,48px);line-height:1.08;
   letter-spacing:-.015em;margin:12px 0 20px;max-width:17ch;color:#fff}
-.releve p{color:rgba(239,244,255,.84);font-size:clamp(15px,1.5vw,17px);line-height:1.68;
+.releve p{color:#F4F1FF;font-size:clamp(15.5px,1.55vw,17.5px);line-height:1.68;
   max-width:62ch;margin:0 0 15px}
 .releve p b{color:#fff;font-weight:700}
 .releve ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:13px;max-width:62ch}
-.releve li{position:relative;padding-left:30px;color:rgba(239,244,255,.9);font-size:15px;line-height:1.6}
+.releve li{position:relative;padding-left:30px;color:#F4F1FF;font-size:15.5px;line-height:1.6}
 .releve li b{color:#fff;font-weight:700}
 .releve li::before{content:"";position:absolute;left:3px;top:8px;width:10px;height:10px;border-radius:50%;
   background:linear-gradient(120deg,#5BC8FF,#E85FD0)}
-.releve .fin{margin-top:26px;font-size:14px;color:rgba(239,244,255,.62);max-width:62ch}
+.releve .fin{margin-top:26px;font-size:15px;color:#E6DEFF;max-width:62ch}
 .releve .moi{color:#fff;font-size:clamp(15.5px,1.6vw,18px);line-height:1.6;
   border-left:3px solid rgba(255,255,255,.45);padding-left:18px;margin-bottom:22px}
