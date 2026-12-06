@@ -379,6 +379,13 @@ body.appel-on #progres{top:var(--appelH)}
 .releve{background:linear-gradient(126deg,#140A24 0%,#2A1358 52%,#5B1B6E 100%);color:#fff;
   padding:clamp(46px,6vw,84px) 0}
 .releve .kicker{color:rgba(255,255,255,.78)}
+/* specificite renforcee · les styles de page definissent .doc-narrow p en gris */
+.releve .wrap p,.releve .wrap li{color:#F4F1FF}
+.releve .wrap h2{color:#fff}
+.releve .wrap h2 em{color:#C9A6FF}
+.releve .wrap p b,.releve .wrap li b{color:#fff}
+.releve .wrap .moi{color:#fff}
+.releve .wrap .fin{color:#E6DEFF}
 .releve h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.7vw,48px);line-height:1.08;
   letter-spacing:-.015em;margin:12px 0 20px;max-width:17ch;color:#fff}
 .releve p{color:#F4F1FF;font-size:clamp(15.5px,1.55vw,17.5px);line-height:1.68;
