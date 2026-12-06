@@ -386,6 +386,7 @@ body.appel-on #progres{top:var(--appelH)}
 .releve .wrap p b,.releve .wrap li b{color:#fff}
 .releve .wrap .moi{color:#fff}
 .releve .wrap .fin{color:#E6DEFF}
+.releve ul + p{margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.22)}
 .releve h2{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.7vw,48px);line-height:1.08;
   letter-spacing:-.015em;margin:12px 0 20px;max-width:17ch;color:#fff}
 .releve p{color:#F4F1FF;font-size:clamp(15.5px,1.55vw,17.5px);line-height:1.68;
