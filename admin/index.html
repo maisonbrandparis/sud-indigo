@@ -172,7 +172,7 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="grid2">
         <div class="panel"><h2>Pages les plus lues</h2><p class="sub">Vues et visiteurs distincts.</p><div id="pages"></div></div>
-        <div class="panel"><h2>Villes</h2><p class="sub">Ville du réseau, pas celle de la personne. En 4G, l'opérateur fait sortir le trafic par une passerelle nationale, presque toujours à Paris. En fixe ou depuis le réseau de l'entreprise, c'est la ville de rattachement de la connexion. Un collègue de Cergy sur son téléphone apparaîtra donc à Paris.</p><div id="villes"></div></div>
+        <div class="panel"><h2>Villes</h2><p class="sub">Ville de la connexion, déduite de l'adresse réseau. La colonne Appareil indique la confiance à lui accorder · sur ordinateur et sur box, la ville est fiable. Sur mobile, elle est juste quand l'opérateur attribue ses adresses par région, et elle bascule sur Paris quand il fait sortir le trafic par une passerelle nationale. Une ligne « Paris · mobile » est donc à lire comme « non déterminé » plutôt que comme Paris.</p><div id="villes"></div></div>
       </div>
       <div class="panel" style="margin-top:18px">
         <h2>D'où viennent les visites</h2>
@@ -398,7 +398,13 @@ function rendre(d){
   $('#l2').textContent = j.length ? j[j.length - 1].jour : '';
 
   $('#pages').innerHTML = tableau(d.pages, [['Page','chemin'],['Vues','vues'],['Visiteurs','visiteurs']]);
-  $('#villes').innerHTML = tableau(d.villes, [['Ville','ville'],['Pays','pays'],['Vues','vues'],['Visiteurs','visiteurs']]);
+  var villes = (d.villes || []).map(function(v){
+    var o = {}; for(var k in v) o[k] = v[k];
+    o.ville = (v.ville === 'Paris' && v.appareil === 'mobile') ? 'Paris · à confirmer' : v.ville;
+    return o;
+  });
+  $('#villes').innerHTML = tableau(villes,
+    [['Ville','ville'],['Région','region'],['Appareil','appareil'],['Visiteurs','visiteurs'],['Vues','vues']]);
   $('#appareils').innerHTML = tableau(d.appareils, [['Appareil','appareil'],['Vues','vues']]);
   $('#sources').innerHTML = tableau(d.sources, [['Source','source'],['Vues','vues']]);
   $('#provenances').innerHTML = tableau(d.provenances, [['Site','provenance'],['Visiteurs','visiteurs'],['Dont nouveaux','nouveaux'],['Vues','vues']]);
