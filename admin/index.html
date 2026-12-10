@@ -117,6 +117,7 @@ tr:last-child td{border-bottom:0}
   .qr-carte .ligne-site{display:none}
 }
 </style>
+<script src="../assets/qr.js?v=20261210"></script>
 </head>
 <body>
 
@@ -322,13 +323,6 @@ function sortir(){
   $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
 }
 
-var QR_PRET = false;
-(function(){
-  var sc = document.createElement('script');
-  sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
-  sc.onload = function(){ QR_PRET = true; };
-  document.head.appendChild(sc);
-})();
 
 function codeSite(txt){
   return (txt || '')
@@ -357,11 +351,15 @@ function creerLien(){
       '</div>' +
     '</div>';
   var cible = $('#qr-image');
-  if(QR_PRET && window.QRCode){
-    try{ new QRCode(cible, { text: url, width: 184, height: 184, correctLevel: QRCode.CorrectLevel.M }); }
-    catch(e){ cible.innerHTML = '<p class="sub">QR code indisponible, le lien ci-contre fonctionne.</p>'; }
-  } else {
-    cible.innerHTML = '<p class="sub">QR code indisponible hors connexion, le lien ci-contre fonctionne.</p>';
+  try{
+    var q = qrcode(0, 'M');
+    q.addData(url);
+    q.make();
+    cible.innerHTML = q.createSvgTag({ cellSize: 6, margin: 4, scalable: true });
+    var svg = cible.querySelector('svg');
+    if(svg){ svg.setAttribute('width', '184'); svg.setAttribute('height', '184'); }
+  }catch(e){
+    cible.innerHTML = '<p class="sub">QR code indisponible, le lien ci-contre fonctionne.</p>';
   }
   $('#qr-copier').onclick = function(){
     navigator.clipboard.writeText(url).then(function(){ $('#qr-copier').textContent = 'Lien copié'; });
