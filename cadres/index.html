@@ -812,8 +812,15 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
   });
   try{
     var s=sessionStorage.getItem('unsa_s'); if(!s){ s=Math.random().toString(36).slice(2,12); sessionStorage.setItem('unsa_s',s); }
+    var p='';
+    try{
+      var q=new URLSearchParams(location.search).get('s')||'';
+      q=q.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,40).toLowerCase();
+      if(q){ sessionStorage.setItem('unsa_p',q); }
+      p=sessionStorage.getItem('unsa_p')||'';
+    }catch(e){}
     fetch('/api/t',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({
-      chemin:location.pathname, referent:document.referrer||'', session:s
+      chemin:location.pathname, referent:document.referrer||'', session:s, provenance:p
     })}).catch(function(){});
   }catch(e){}
 })();

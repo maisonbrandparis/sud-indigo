@@ -19,7 +19,8 @@ export default async function handler(req, res) {
       p_ip_anon: ip,
       p_appareil: appareil(ua),
       p_navigateur: navigateur(ua),
-      p_langue: String(req.headers['accept-language'] || '').split(',')[0].slice(0, 20)
+      p_langue: String(req.headers['accept-language'] || '').split(',')[0].slice(0, 20),
+      p_provenance: String(body.provenance || '').slice(0, 40)
     });
     res.status(200).json({ ok: true });
   } catch (e) {
