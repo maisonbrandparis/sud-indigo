@@ -109,7 +109,7 @@
       return;                                  // la personne vient déjà pour candidater
     }
 
-    var rendre = null;
+    var rendre = null, minuteur = null, clos = false;
     function ouvrir() {
       try { sessionStorage.setItem('unsa_pop', 'vu'); } catch (e) {}
       rendre = document.activeElement;
@@ -119,8 +119,14 @@
       if (b) b.focus();
       document.addEventListener('keydown', surTouche);
       ev('pop_vu');
+      minuteur = setTimeout(function () {       // il se referme seul au bout de dix secondes
+        if (!clos) { ev('pop_auto'); fermer(); }
+      }, 10000);
     }
     function fermer() {
+      if (clos) return;
+      clos = true;
+      if (minuteur) { clearTimeout(minuteur); minuteur = null; }
       po.classList.remove('vu');
       document.removeEventListener('keydown', surTouche);
       setTimeout(function () { po.classList.remove('ouvert'); }, 420);

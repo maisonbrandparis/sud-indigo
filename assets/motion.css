@@ -325,9 +325,10 @@ body.appel-on #progres{top:var(--appelH)}
 #pop .intro{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0 0 6px}
 #pop .actions{display:grid;gap:10px}
 #pop .actions .btn{width:100%}
-#pop .plus{display:block;width:100%;margin-top:12px;background:none;border:0;cursor:pointer;
-  font-family:inherit;font-size:13.5px;font-weight:600;color:var(--muted2);text-align:center}
-#pop .plus:hover{color:var(--ink)}
+#pop .plus{display:block;width:100%;margin-top:14px;background:none;border:0;cursor:pointer;
+  font-family:inherit;font-size:14.5px;font-weight:700;color:#1C7FC4;text-align:center;
+  padding:10px 0;letter-spacing:.01em;transition:color .2s ease}
+#pop .plus:hover{color:#0B4F80}
 #pop .fermer{position:absolute;z-index:4;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;
   cursor:pointer;background:rgba(255,255,255,.2);color:#fff;font-size:16px;line-height:1;
   display:flex;align-items:center;justify-content:center;transition:background .2s}
