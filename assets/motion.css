@@ -292,10 +292,7 @@ body.appel-on #progres{top:var(--appelH)}
   letter-spacing:-.015em;margin:0 0 9px;max-width:none;color:var(--ink)}
 #pop h2 em{font-style:italic;background:linear-gradient(100deg,var(--bleu),var(--violet2));
   -webkit-background-clip:text;background-clip:text;color:transparent}
-#pop .intro{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 14px}
-#pop .voeux{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.35;
-  color:var(--bleu-txt,#0B5E8A);margin:0 0 18px;padding-top:14px;
-  border-top:1px solid var(--line)}
+#pop .intro{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0 0 6px}
 #pop .actions{display:grid;gap:10px}
 #pop .actions .btn{width:100%}
 #pop .plus{display:block;width:100%;margin-top:12px;background:none;border:0;cursor:pointer;
