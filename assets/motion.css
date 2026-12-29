@@ -473,36 +473,46 @@ body.appel-on #progres{top:var(--appelH)}
   background:url("logo.png?v=20261208") center/contain no-repeat}
 .rideau .kicker{color:#0A4E78;opacity:.9;margin-bottom:clamp(10px,2vw,18px)}
 
-/* la scene · deux textes au meme endroit, un panneau qui passe devant */
-.rideau .scene{position:relative;margin:0 auto;max-width:860px;overflow:hidden;
-  height:clamp(230px,36vw,290px)}
-.rideau .mot{position:absolute;left:7%;right:7%;top:0;bottom:0;display:grid;place-items:center}
-.rideau .mot p{margin:0;max-width:14ch;font-family:var(--serif);font-weight:400;font-style:italic;
-  font-size:clamp(26px,5.6vw,46px);line-height:1.1;letter-spacing:-.015em;color:#06324F}
-.rideau .mot.a p{animation:rideau-a 7s ease-in-out infinite}
-.rideau .mot.b p{animation:rideau-b 7s ease-in-out infinite}
-/* les deux bascules se font pendant que le panneau couvre le texte */
-@keyframes rideau-a{0%,29%{opacity:1}33%,73%{opacity:0}77%,100%{opacity:1}}
-@keyframes rideau-b{0%,29%{opacity:0}33%,73%{opacity:1}77%,100%{opacity:0}}
+/* la scene · un pendule au bout d un fil, qui couvre puis decouvre le texte */
+.rideau .scene{--jeton:clamp(126px,31vw,172px);--fil:calc(var(--jeton) * 1.7);
+  position:relative;margin:0 auto;max-width:860px;
+  height:calc(var(--fil) + var(--jeton) + 18px)}
 
-.rideau .panneau{position:absolute;left:12%;right:12%;top:0;bottom:0;z-index:3;
-  animation:rideau-passe 7s ease-in-out infinite}
-.rideau .corde{position:absolute;top:0;width:2px;height:13%;
-  background:linear-gradient(180deg,rgba(6,50,79,.12),rgba(6,50,79,.45))}
-.rideau .corde.c1{left:24%}
-.rideau .corde.c2{right:24%}
-.rideau .plaque{position:absolute;left:0;right:0;top:12%;bottom:0;
-  display:grid;place-content:center;gap:8px;border-radius:26px;
-  background:linear-gradient(170deg,#0A3E63 0%,#06324F 62%,#042436 100%);color:#fff;
-  box-shadow:0 26px 48px -18px rgba(4,36,58,.55)}
-.rideau .plaque b{font-family:var(--serif);font-weight:400;line-height:1;
-  font-size:clamp(54px,12vw,92px)}
-.rideau .plaque i{font-style:normal;font-size:clamp(10px,1.8vw,13px);font-weight:800;
-  letter-spacing:.2em;color:rgba(255,255,255,.72)}
-@keyframes rideau-passe{
-  0%,18%{transform:translateX(-96%)}
-  44%,62%{transform:translateX(96%)}
-  88%,100%{transform:translateX(-96%)}
+/* le point d accroche, tout en haut */
+.rideau .scene::before{content:"";position:absolute;left:50%;top:0;width:9px;height:9px;
+  margin-left:-4.5px;border-radius:50%;background:#06324F;opacity:.5;z-index:4}
+
+.rideau .mot{position:absolute;left:50%;top:var(--fil);
+  width:var(--jeton);height:var(--jeton);margin-left:calc(var(--jeton) / -2);
+  display:grid;place-items:center}
+.rideau .mot p{margin:0;max-width:calc(var(--jeton) * .92);
+  font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(18px,4.1vw,24px);line-height:1.14;letter-spacing:-.01em;color:#06324F}
+.rideau .mot.a p{animation:rideau-a 6.4s ease-in-out infinite}
+.rideau .mot.b p{animation:rideau-b 6.4s ease-in-out infinite}
+/* les deux bascules se font pendant que le jeton couvre le texte */
+@keyframes rideau-a{0%,22%{opacity:1}28%,72%{opacity:0}78%,100%{opacity:1}}
+@keyframes rideau-b{0%,22%{opacity:0}28%,72%{opacity:1}78%,100%{opacity:0}}
+
+.rideau .pendule{position:absolute;left:50%;top:0;width:0;height:0;z-index:3;
+  transform-origin:0 0;animation:rideau-pend 6.4s ease-in-out infinite}
+.rideau .fil{position:absolute;left:-.5px;top:0;width:1px;height:var(--fil);
+  background:linear-gradient(180deg,rgba(6,50,79,.22),rgba(6,50,79,.55))}
+.rideau .jeton{position:absolute;left:50%;top:var(--fil);
+  width:var(--jeton);height:var(--jeton);margin-left:calc(var(--jeton) / -2);
+  display:grid;place-content:center;gap:7px;border-radius:26px;
+  background:linear-gradient(165deg,#0C4871 0%,#06324F 58%,#03202F 100%);color:#fff;
+  box-shadow:0 2px 0 rgba(255,255,255,.14) inset,
+             0 26px 44px -16px rgba(3,32,47,.62),
+             0 60px 60px -40px rgba(3,32,47,.5)}
+.rideau .jeton b{font-family:var(--serif);font-weight:400;line-height:.92;
+  font-size:clamp(52px,13vw,74px);letter-spacing:-.02em}
+.rideau .jeton i{font-style:normal;font-size:clamp(9.5px,1.7vw,11.5px);font-weight:800;
+  letter-spacing:.24em;color:rgba(255,255,255,.66);text-align:center}
+@keyframes rideau-pend{
+  0%,12%{transform:rotate(-34deg)}
+  38%,62%{transform:rotate(34deg)}
+  88%,100%{transform:rotate(-34deg)}
 }
 
 .tictac{display:inline-flex;align-items:flex-start;gap:clamp(4px,1.4vw,12px);
@@ -523,15 +533,13 @@ body.appel-on #progres{top:var(--appelH)}
 
 @media(max-width:560px){
   .rideau{padding-top:calc(var(--appelH,0px) + 74px)}
-  .rideau .scene{height:252px}
-  .rideau .mot p{font-size:27px;max-width:11ch}
-  .rideau .panneau{left:9%;right:9%}
+  .rideau .mot p{font-size:20px}
   .tictac{gap:2px;padding:12px 10px}
   .tictac .sep{display:none}
   .tictac .bloc{min-width:52px}
 }
 @media(prefers-reduced-motion:reduce){
-  .rideau .panneau{animation:none;transform:translateX(-96%)}
+  .rideau .pendule{animation:none;transform:rotate(-34deg)}
   .rideau .mot.a p{animation:none;opacity:1}
   .rideau .mot.b p{animation:none;opacity:0}
   .tictac .sep{animation:none}
