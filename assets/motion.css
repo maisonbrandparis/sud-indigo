@@ -464,37 +464,50 @@ body.appel-on #progres{top:var(--appelH)}
   .urne-chiffres div{padding:14px 13px}
 }
 
-/* 18 · bascule et compte a rebours */
-.bascule{background:linear-gradient(180deg,#BFE4F7 0%,#9CD3F0 46%,#7FC4EA 100%);
-  padding:clamp(34px,5vw,60px) 0 clamp(40px,5.4vw,66px);text-align:center;overflow:hidden}
-.bascule .kicker{color:#0A4E78;opacity:.85;margin-bottom:6px}
-.bascule .scene{position:relative;height:clamp(224px,32vw,286px);margin:0 auto;max-width:760px}
-.bascule .mots{position:absolute;left:0;right:0;bottom:0;display:grid;place-items:center}
-.bascule .mots p{grid-area:1/1;margin:0;max-width:13ch;
-  font-family:var(--serif);font-weight:400;font-style:italic;
-  font-size:clamp(26px,6.4vw,44px);line-height:1.08;letter-spacing:-.015em;color:#06324F}
-.bascule .m1{animation:bascule-a 5.2s linear infinite}
-.bascule .m2{animation:bascule-b 5.2s linear infinite}
-@keyframes bascule-a{0%,21%{opacity:0;transform:translateY(8px)}
-  27%,71%{opacity:1;transform:none}77%,100%{opacity:0;transform:translateY(-8px)}}
-@keyframes bascule-b{0%,21%{opacity:1;transform:none}
-  27%,71%{opacity:0;transform:translateY(-8px)}77%,100%{opacity:1;transform:none}}
-.bascule .pendule{position:absolute;left:50%;top:0;width:0;height:0;z-index:2;
-  transform-origin:50% 0;animation:bascule-pend 5.2s ease-in-out infinite}
-.bascule .fil{position:absolute;left:-1px;top:0;width:2px;height:clamp(76px,12vw,104px);
-  background:linear-gradient(180deg,rgba(6,50,79,.25),rgba(6,50,79,.6))}
-.bascule .jeton{position:absolute;left:50%;top:clamp(74px,11.8vw,102px);transform:translateX(-50%);
-  display:grid;place-items:center;gap:0;width:clamp(92px,15vw,118px);height:clamp(92px,15vw,118px);
-  border-radius:24px;background:#06324F;color:#fff;
-  box-shadow:0 18px 34px -14px rgba(4,36,58,.65)}
-.bascule .jeton b{font-family:var(--serif);font-weight:400;font-size:clamp(32px,5.4vw,42px);line-height:1}
-.bascule .jeton i{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.22em;
-  color:rgba(255,255,255,.72);margin-top:2px}
-@keyframes bascule-pend{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
-.tictac{display:inline-flex;align-items:flex-start;gap:clamp(4px,1.4vw,12px);margin-top:26px;
-  padding:14px clamp(14px,3vw,24px);border-radius:18px;
-  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8);
-  backdrop-filter:blur(4px)}
+/* 18 · hero a rideau et compte a rebours */
+.rideau{position:relative;min-height:calc(100svh - var(--appelH,0px));display:flex;align-items:center;
+  padding:calc(var(--appelH,0px) + 86px) 0 72px;text-align:center;overflow:hidden;
+  background:linear-gradient(180deg,#CCEBFA 0%,#A6D8F3 42%,#7CC2EA 100%)}
+.rideau .wrap{width:100%}
+.rideau-logo{width:72px;aspect-ratio:1/1;display:block;margin:0 auto 14px;
+  background:url("logo.png?v=20261208") center/contain no-repeat}
+.rideau .kicker{color:#0A4E78;opacity:.9;margin-bottom:clamp(10px,2vw,18px)}
+
+/* la scene · deux textes au meme endroit, un panneau qui passe devant */
+.rideau .scene{position:relative;margin:0 auto;max-width:860px;overflow:hidden;
+  height:clamp(230px,36vw,290px)}
+.rideau .mot{position:absolute;left:7%;right:7%;top:0;bottom:0;display:grid;place-items:center}
+.rideau .mot p{margin:0;max-width:14ch;font-family:var(--serif);font-weight:400;font-style:italic;
+  font-size:clamp(26px,5.6vw,46px);line-height:1.1;letter-spacing:-.015em;color:#06324F}
+.rideau .mot.a p{animation:rideau-a 7s ease-in-out infinite}
+.rideau .mot.b p{animation:rideau-b 7s ease-in-out infinite}
+/* les deux bascules se font pendant que le panneau couvre le texte */
+@keyframes rideau-a{0%,29%{opacity:1}33%,73%{opacity:0}77%,100%{opacity:1}}
+@keyframes rideau-b{0%,29%{opacity:0}33%,73%{opacity:1}77%,100%{opacity:0}}
+
+.rideau .panneau{position:absolute;left:12%;right:12%;top:0;bottom:0;z-index:3;
+  animation:rideau-passe 7s ease-in-out infinite}
+.rideau .corde{position:absolute;top:0;width:2px;height:13%;
+  background:linear-gradient(180deg,rgba(6,50,79,.12),rgba(6,50,79,.45))}
+.rideau .corde.c1{left:24%}
+.rideau .corde.c2{right:24%}
+.rideau .plaque{position:absolute;left:0;right:0;top:12%;bottom:0;
+  display:grid;place-content:center;gap:8px;border-radius:26px;
+  background:linear-gradient(170deg,#0A3E63 0%,#06324F 62%,#042436 100%);color:#fff;
+  box-shadow:0 26px 48px -18px rgba(4,36,58,.55)}
+.rideau .plaque b{font-family:var(--serif);font-weight:400;line-height:1;
+  font-size:clamp(54px,12vw,92px)}
+.rideau .plaque i{font-style:normal;font-size:clamp(10px,1.8vw,13px);font-weight:800;
+  letter-spacing:.2em;color:rgba(255,255,255,.72)}
+@keyframes rideau-passe{
+  0%,18%{transform:translateX(-96%)}
+  44%,62%{transform:translateX(96%)}
+  88%,100%{transform:translateX(-96%)}
+}
+
+.tictac{display:inline-flex;align-items:flex-start;gap:clamp(4px,1.4vw,12px);
+  margin-top:clamp(18px,3vw,30px);padding:14px clamp(14px,3vw,24px);border-radius:18px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.8)}
 .tictac .bloc{display:grid;justify-items:center;min-width:clamp(44px,9vw,62px)}
 .tictac b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,5.6vw,40px);line-height:1;
   color:#06324F;font-variant-numeric:tabular-nums}
@@ -503,17 +516,24 @@ body.appel-on #progres{top:var(--appelH)}
 .tictac .sep{font-family:var(--serif);font-size:clamp(24px,4.6vw,34px);line-height:1.1;
   color:rgba(6,50,79,.38);animation:tictac-bat 1s steps(1,end) infinite}
 @keyframes tictac-bat{0%,49%{opacity:1}50%,100%{opacity:.15}}
-.bascule .fin{margin:14px 0 0;font-size:13.5px;letter-spacing:.02em;color:rgba(6,50,79,.72)}
+.rideau .fin{margin:12px 0 0;font-size:13.5px;letter-spacing:.02em;color:rgba(6,50,79,.72)}
+.rideau-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:clamp(22px,3.4vw,32px)}
+.rideau .scroll-hint{color:#06324F}
 #appel .compte{font-variant-numeric:tabular-nums;letter-spacing:.02em;cursor:default}
+
 @media(max-width:560px){
+  .rideau{padding-top:calc(var(--appelH,0px) + 74px)}
+  .rideau .scene{height:252px}
+  .rideau .mot p{font-size:27px;max-width:11ch}
+  .rideau .panneau{left:9%;right:9%}
   .tictac{gap:2px;padding:12px 10px}
   .tictac .sep{display:none}
   .tictac .bloc{min-width:52px}
 }
 @media(prefers-reduced-motion:reduce){
-  .bascule .pendule{animation:none;transform:rotate(0)}
-  .bascule .m1{animation:none;opacity:1}
-  .bascule .m2{animation:none;opacity:0}
+  .rideau .panneau{animation:none;transform:translateX(-96%)}
+  .rideau .mot.a p{animation:none;opacity:1}
+  .rideau .mot.b p{animation:none;opacity:0}
   .tictac .sep{animation:none}
 }
 
