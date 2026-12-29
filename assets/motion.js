@@ -41,6 +41,42 @@
   }
 
   /* ============================================================
+     Compte a rebours jusqu au scrutin
+     ============================================================ */
+  (function rebours() {
+    var zone = document.getElementById('tictac');
+    var court = document.getElementById('compte');
+    if (!zone && !court) return;
+    var cible = new Date('2027-01-12T08:00:00+01:00').getTime();
+    var ch = zone ? {
+      j: zone.querySelector('[data-j]'), h: zone.querySelector('[data-h]'),
+      m: zone.querySelector('[data-m]'), s: zone.querySelector('[data-s]')
+    } : null;
+
+    function deux(v) { return v < 10 ? '0' + v : '' + v; }
+
+    function battre() {
+      var reste = cible - Date.now();
+      if (reste <= 0) {
+        if (ch) { ch.j.textContent = '0'; ch.h.textContent = '00'; ch.m.textContent = '00'; ch.s.textContent = '00'; }
+        if (court) court.textContent = "C'est aujourd'hui";
+        return;                                   // le scrutin est ouvert, on arrete
+      }
+      var sec = Math.floor(reste / 1000);
+      var jr = Math.floor(sec / 86400), he = Math.floor(sec % 86400 / 3600);
+      var mi = Math.floor(sec % 3600 / 60), se = sec % 60;
+      if (ch) {
+        ch.j.textContent = jr; ch.h.textContent = deux(he);
+        ch.m.textContent = deux(mi); ch.s.textContent = deux(se);
+      }
+      if (court) court.textContent = jr > 0 ? jr + 'j ' + deux(he) + 'h ' + deux(mi) + 'm'
+                                            : deux(he) + 'h ' + deux(mi) + 'm ' + deux(se) + 's';
+      setTimeout(battre, 1000 - (Date.now() % 1000));
+    }
+    battre();
+  })();
+
+  /* ============================================================
      Appel à candidatures · bandeau haut de page
      Fonctionne quel que soit le réglage d'animations.
      ============================================================ */

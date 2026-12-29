@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/motion.css?v=20261226d">
+<link rel="stylesheet" href="assets/motion.css?v=20261229">
 <style>
 
 :root{
@@ -504,9 +504,9 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
 </div>
 <div id="appel">
   <div class="in">
-    <span class="pastille"><span class="pt"></span> Élections CSE · 12 janvier 2027</span>
-    <p>Personne ne défendra mieux votre métier que vous. <b>Rejoignez la liste UNSA</b>, un an d'ancienneté suffit.</p>
-    <a class="act" href="#formulaire">Je veux être dans la liste &#8594;</a>
+    <span class="pastille"><span class="pt"></span> Élections CSE</span>
+    <p>Le scrutin, c'est le <b>12 janvier 2027</b>.</p>
+    <span class="act compte" id="compte" aria-hidden="true">&#8211;</span>
   </div>
 </div>
 
@@ -568,7 +568,7 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
     <h1>Il va falloir s'habituer à <em class="mark">nous entendre.</em></h1>
     <p class="lead">On arrive parce que vous n'êtes pas représentés. Parce qu'on connaît le métier, on le fait tous les jours, et qu'on en a marre de voir des gens décider à votre place sans jamais vous demander votre avis. <b>On a la peau dure. On a de la mémoire. Et on est là pour vous.</b></p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#formulaire">Me porter candidat →</a>
+      <a class="btn btn-primary" href="revendications/">Ce qu'on défend →</a>
       <a class="btn btn-ghost" href="droits/">Connaître vos droits</a>
     </div>
     <div class="hero-facts">
@@ -582,6 +582,33 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
 </section>
 
 
+
+<section class="bascule" id="bascule">
+  <div class="wrap">
+    <p class="kicker">12 janvier 2027</p>
+    <div class="scene" aria-hidden="true">
+      <div class="mots">
+        <p class="m1">Pas de promesses en l'air.</p>
+        <p class="m2">On ne lâchera rien.</p>
+      </div>
+      <div class="pendule">
+        <span class="fil"></span>
+        <span class="jeton"><b>12</b><i>JAN</i></span>
+      </div>
+    </div>
+    <p class="sr-only">Pas de promesses en l'air. On ne lâchera rien.</p>
+    <div class="tictac" id="tictac" aria-hidden="true">
+      <span class="bloc"><b data-j>--</b><i>jours</i></span>
+      <span class="sep">:</span>
+      <span class="bloc"><b data-h>--</b><i>heures</i></span>
+      <span class="sep">:</span>
+      <span class="bloc"><b data-m>--</b><i>min</i></span>
+      <span class="sep">:</span>
+      <span class="bloc"><b data-s>--</b><i>sec</i></span>
+    </div>
+    <p class="fin">avant le premier tour du scrutin</p>
+  </div>
+</section>
 
 <section class="releve">
   <div class="wrap doc-narrow">
@@ -720,70 +747,12 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
       </div>
     </div>
     <div class="grid g3" style="margin-top:44px">
-      <div class="card reveal"><h3>Vous pouvez être candidat</h3><p>18 ans, un an d'ancienneté. Aucune expérience syndicale n'est exigée. Nous formons, nous accompagnons, et le mandat est protégé par la loi.</p></div>
-      <div class="card reveal"><h3>Vous pouvez être relais</h3><p>Sur votre site, sans mandat et sans exposition. Remonter ce qui se passe, diffuser l'information, vérifier que les affichages existent.</p></div>
-      <div class="card reveal"><h3>Vous pouvez juste voter</h3><p>C'est déjà décisif. Si le nombre de votants est inférieur à la moitié des inscrits, le quorum n'est pas atteint et les sièges se jouent au second tour, où quelques voix suffisent.</p></div>
+      <div class="card reveal"><h3>Votre voix compte double</h3><p>Un syndicat qui réunit au moins 10 % des suffrages devient représentatif et peut négocier et signer. En dessous, il n'a aucun poids dans la salle.</p></div>
+      <div class="card reveal"><h3>Le vote est sur votre temps de travail</h3><p>Aucune retenue de salaire, aucune autorisation à demander. Personne ne peut vous reprocher d'aller voter.</p></div>
+      <div class="card reveal"><h3>Si vous ne votez pas</h3><p>Si le nombre de votants est inférieur à la moitié des inscrits, le quorum n'est pas atteint et tout se rejoue au second tour, où quelques voix suffisent à décider pour tout le monde.</p></div>
     </div>
 
     <div class="reveal" style="text-align:center;margin-top:34px"><a class="btn btn-ghost" href="elections/">Tout sur les élections 2027 →</a></div>
-  </div>
-</section>
-
-<!-- APPEL A CANDIDATURES -->
-<section class="sec appel-sec" id="candidature">
-  <span class="glow" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="head">
-      <p class="kicker">Appel à candidatures</p>
-      <h2>Le 12 janvier, il faut des noms sur la liste. <em>Le vôtre peut en faire partie.</em></h2>
-      <p class="sub">Une liste, ce ne sont pas des professionnels du syndicalisme. Ce sont des collègues qui connaissent le travail et qui acceptent de le dire en réunion. Si vous hésitez, lisez ce qui suit, cela lève la plupart des craintes.</p>
-    </div>
-
-    <div class="appel-grid">
-      <ul class="appel-liste">
-        <li><span class="n">1</span><b>Les conditions sont minimales.</b> Avoir 18 ans et un an d'ancienneté dans l'entreprise. Aucun diplôme, aucune expérience syndicale, aucune prise de parole en public exigée.</li>
-        <li><span class="n">2</span><b>Vous êtes protégé par la loi dès le dépôt de la liste.</b> Toute rupture de votre contrat est alors soumise à l'autorisation de l'inspection du travail, et une discrimination liée à votre candidature est nulle.</li>
-        <li><span class="n">3</span><b>Nous avons besoin de femmes autant que d'hommes.</b> Chaque liste doit refléter la part de femmes et d'hommes de sa catégorie, avec alternance des candidatures. Sans candidates, la liste est incomplète et des sièges se perdent.</li>
-        <li><span class="n">4</span><b>Vous n'êtes jamais seul.</b> Nous préparons les dossiers ensemble, nous formons, et personne ne part en réunion sans avoir lu les documents avec nous.</li>
-        <li><span class="n">5</span><b>Vous pouvez aussi aider sans être candidat.</b> Être relais sur votre site, faire remonter ce qui se passe, diffuser l'information. Sans mandat et sans exposition.</li>
-      </ul>
-
-      <div class="appel-carte" id="formulaire">
-        <h3>Me porter candidat</h3>
-        <p>Quatre champs, une minute. Nous vous rappelons sous 48 heures, et rien n'est engagé tant que la liste n'est pas déposée.</p>
-        <form id="fcand" novalidate>
-          <div class="deux">
-            <div>
-              <label for="cnom">Prénom et nom</label>
-              <input id="cnom" autocomplete="name">
-            </div>
-            <div>
-              <label for="ccol">Votre collège</label>
-              <select id="ccol">
-                <option value="">Choisir</option>
-                <option value="employes">Employés</option>
-                <option value="agents">Agents de maîtrise</option>
-                <option value="cadres">Cadres</option>
-              </select>
-            </div>
-          </div>
-          <label for="ccontact">Téléphone ou email</label>
-          <input id="ccontact" autocomplete="tel" placeholder="Pour que nous puissions vous rappeler">
-          <label for="clieu">Lieu de travail ou service <i>· facultatif</i></label>
-          <input id="clieu" placeholder="Votre site, votre service">
-          <label for="cmot">Un mot <i>· facultatif</i></label>
-          <textarea id="cmot" rows="2" placeholder="Une question, une disponibilité, un doute."></textarea>
-          <div class="coche">
-            <input type="checkbox" id="caccord">
-            <label for="caccord">J'accepte d'être recontacté au sujet des élections. Ces informations ne sont lues que par la section syndicale UNSA, jamais par l'employeur.</label>
-          </div>
-          <input id="cpiege" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="env" type="submit">Envoyer ma candidature</button>
-          <p class="etat" id="cetat" role="status"></p>
-        </form>
-        <p class="appel-note">Vous préférez en parler de vive voix ? <a href="tel:+33614912105">06 14 91 21 05</a>. Pour poser vos questions sans donner votre nom, utilisez la bulle « Une question ? » en bas de l'écran et cochez l'envoi anonyme. Les listes se déposent jusqu'au 5 janvier 2027, il reste donc peu de temps.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -986,39 +955,6 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
     else { e.textContent='quelques heures'; }
   })();
 
-  var fc=document.getElementById('fcand');
-  if(fc){
-    fc.addEventListener('submit',async function(e){
-      e.preventDefault();
-      var etat=document.getElementById('cetat');
-      var env=fc.querySelector('.env');
-      var nom=document.getElementById('cnom').value.trim();
-      var col=document.getElementById('ccol').value;
-      var contact=document.getElementById('ccontact').value.trim();
-      var accord=document.getElementById('caccord').checked;
-      etat.className='etat';
-      if(nom.length<3){ etat.className='etat ko'; etat.textContent='Indiquez votre prénom et votre nom.'; document.getElementById('cnom').focus(); return; }
-      if(!col){ etat.className='etat ko'; etat.textContent='Choisissez votre collège.'; document.getElementById('ccol').focus(); return; }
-      if(contact.length<5){ etat.className='etat ko'; etat.textContent='Laissez un téléphone ou un email pour être rappelé.'; document.getElementById('ccontact').focus(); return; }
-      if(!accord){ etat.className='etat ko'; etat.textContent='Cochez la case pour que nous puissions vous recontacter.'; return; }
-      env.disabled=true; env.textContent='Envoi…'; etat.textContent='';
-      try{
-        var r=await fetch('/api/cand',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
-          nom:nom, college:col, contact:contact,
-          lieu:document.getElementById('clieu').value,
-          mot:document.getElementById('cmot').value,
-          accord:true,
-          site_web:document.getElementById('cpiege').value,
-          chemin:location.pathname
-        })});
-        var d=await r.json();
-        if(window.unsaEv) window.unsaEv(d.ok ? 'form_envoye' : 'form_echec');
-        if(d.ok){
-          fc.outerHTML='<div class="fini"><b>Candidature bien reçue.</b><p>Nous vous rappelons sous 48 heures pour vous expliquer la suite. Rien n\'est engagé tant que la liste n\'est pas déposée, et vous pouvez vous retirer d\'un mot avant le dépôt.</p></div>';
-        } else { etat.className='etat ko'; etat.textContent=d.erreur||'Envoi impossible. Appelez le 06 14 91 21 05.'; env.disabled=false; env.textContent='Envoyer ma candidature'; }
-      }catch(err){ etat.className='etat ko'; etat.textContent='Connexion impossible. Appelez le 06 14 91 21 05.'; env.disabled=false; env.textContent='Envoyer ma candidature'; }
-    });
-  }
   try{
     var s=sessionStorage.getItem('unsa_s'); if(!s){ s=Math.random().toString(36).slice(2,12); sessionStorage.setItem('unsa_s',s); }
     var p='';
@@ -1034,6 +970,6 @@ header.nav.menu-open .mobile a.sub{color:rgba(255,255,255,.80)}
   }catch(e){}
 })();
 </script>
-<script src="assets/motion.js?v=20261226d" defer></script>
+<script src="assets/motion.js?v=20261229" defer></script>
 </body>
 </html>
